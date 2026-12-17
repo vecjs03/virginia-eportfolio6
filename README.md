@@ -1,9 +1,11 @@
 # Virginia Johnson Steeves — ePortfolio
 
 MSc Medical Sciences (Schulich School of Medicine & Dentistry, Western University).
-A single-page site with eight screens: Home, Community Rotation, Capstone,
-Communicating Science, Academic Integrity, Science Policy, Seminar Series and
-Laboratory Skills.
+A single-page site with twelve screens: Home; six courses (Communicating Science,
+Academic Integrity, Science Policy, Ethical Research Practices, Designing,
+Interpreting, and Analyzing Medical Science Research, and Data Science); three
+applied projects (Community Rotation, Capstone, and Basic Science); Seminar Series;
+and Laboratory Skills.
 
 Deployed on Vercel — pushing to `main` publishes automatically.
 
@@ -19,7 +21,7 @@ Then open <http://localhost:8099>. Edits show up on reload (the server sends
 ## Layout
 
 ```
-index.html          the whole site — all eight screens
+index.html          the whole site — all twelve screens
 assets/img/         photos, named after the slot they fill (home-portrait, lab-hero, …)
 assets/fonts/       Instrument Serif, Karla, Space Mono (woff2 subsets)
 assets/js/          dc-runtime, image-slot, react, react-dom — vendored, no CDN calls
@@ -64,3 +66,7 @@ The original bundle is preserved in git history and can be restored with:
 ```bash
 git show f8f36a8:index.html.html > index.html.html
 ```
+
+The three new course pages and Basic Science each have three artifact sections
+with an image slot, caption/link space, and reflection placeholder. Replace the
+placeholder copy and add a file link or presentation embed when the artifact is ready.

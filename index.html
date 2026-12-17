@@ -19,7 +19,10 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com">
-<style>/* latin-ext */
+<style>
+.vjs-review-figure-card:has(details[open]) { grid-column: 1 / -1; }
+.vjs-review-figure-card details[open] figure { max-width: 1100px; margin-left: auto; margin-right: auto; }
+/* latin-ext */
 @font-face {
   font-family: 'Instrument Serif';
   font-style: italic;
@@ -163,6 +166,32 @@
   src: url("assets/fonts/space-mono-700-latin.woff2") format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+  @media (max-width: 700px) { .vjs-artifact-card { grid-template-columns:minmax(0,1fr) !important; padding:24px !important; } }
+  .vjs-ethics-artifact.is-expanded { grid-template-columns:minmax(0,1fr) !important; }
+  @media (max-width:760px) { .vjs-ethics-artifact { grid-template-columns:minmax(0,1fr) !important; } }
+  @media (max-width:900px) { .vjs-ethics-overview, .vjs-research-overview { grid-template-columns:minmax(0,1fr) !important; gap:24px !important; } }
+
+  /* Artifact variations use the existing typefaces and colour palette. */
+  .vjs-ethics-animal { border-top:3px solid #3f87a6 !important; }
+  .vjs-ethics-animal figure { padding:18px; background:#e2eff6; border-radius:20px; }
+  .vjs-ethics-human { background:#edf5f1 !important; border:0 !important; border-left:4px solid #2f5f57 !important; border-radius:0 24px 24px 0 !important; }
+  .vjs-ethics-human h3 { font-style:italic; }
+  .vjs-ethics-case { background:#e2eff6 !important; border:0 !important; }
+  .vjs-ethics-case .vjs-ethics-commentary > div:last-child { background:#ffffff !important; border-top:3px solid #2f5f57; }
+  .vjs-research-fly { border-top:3px solid #2f5f57 !important; }
+  .vjs-research-fly .vjs-research-title h3 { font-size:clamp(36px,4.5vw,54px) !important; }
+  .vjs-research-fly details { background:transparent !important; border-top:1px solid #d7e5e2; border-radius:0 !important; padding:18px 0 0 !important; }
+  .vjs-research-fly details[open] { background:#e6f2ee !important; padding:18px 22px !important; border-radius:14px !important; }
+  .vjs-research-als { background:transparent !important; border:0 !important; border-top:1px solid #2f5f57 !important; border-bottom:1px solid #d7e5e2 !important; border-radius:0 !important; padding-top:36px !important; padding-bottom:36px !important; }
+  .vjs-research-als > div { grid-column:2; grid-row:1; }
+  .vjs-research-als > figure { grid-column:1; grid-row:1; padding:18px; background:#e6f2ee; border-radius:18px; }
+  .vjs-research-ms { background:#e2eff6 !important; border:0 !important; border-top:3px solid #3f87a6 !important; }
+  .vjs-research-ms > div:last-child { background:#ffffff !important; border-left:3px solid #3f87a6; }
+  @media (max-width:700px) {
+    .vjs-research-als > div, .vjs-research-als > figure { grid-column:1; grid-row:auto; }
+    .vjs-research-als > figure { order:2; }
+  }
+  @media (max-width:800px) { .vjs-community-overview, .vjs-community-pair { grid-template-columns:minmax(0,1fr) !important; gap:24px !important; } }
 </style>
 <script src="assets/js/image-slot.js"></script>
 <style>
@@ -197,12 +226,12 @@
         </a>
 
         <div style="position:relative" sc-camel-on-mouse-enter="{{ openAcademics }}" sc-camel-on-mouse-leave="{{ closeMenus }}">
-          <button sc-camel-on-click="{{ toggleAcademics }}" style="position:relative;display:flex;align-items:center;gap:8px;padding:11px 15px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#3a4b47;background:none;border:0;border-radius:8px;cursor:pointer;transition:background 0.2s,color 0.2s" style-hover="background:#e6f2ee;color:#2f5f57">
+          <button sc-camel-on-click="{{ openAcademics }}" style="position:relative;display:flex;align-items:center;gap:8px;padding:11px 15px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#3a4b47;background:none;border:0;border-radius:8px;cursor:pointer;transition:background 0.2s,color 0.2s" style-hover="background:#e6f2ee;color:#2f5f57">
             Courses<span style="font-size:8px;color:#3f87a6">▼</span>
             <sc-if value="{{ inAcademics }}"><span style="position:absolute;left:15px;right:26px;bottom:4px;height:2px;background:#3f87a6;border-radius:2px"></span></sc-if>
           </button>
           <sc-if value="{{ academicsOpen }}">
-            <div style="position:absolute;top:calc(100% + 6px);right:0;width:340px;padding:10px;background:#ffffff;border:1px solid #d7e5e2;border-radius:16px;box-shadow:0 22px 50px -24px rgba(27,48,44,0.28);display:flex;flex-direction:column;gap:2px;animation:vjs-pop 0.18s ease-out both">
+            <div style="position:absolute;top:calc(100% + 6px);right:0;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow-y:auto;padding:10px;background:#ffffff;border:1px solid #d7e5e2;border-radius:16px;box-shadow:0 22px 50px -24px rgba(27,48,44,0.28);display:flex;flex-direction:column;gap:2px;animation:vjs-pop 0.18s ease-out both">
               <a href="#" sc-camel-on-click="{{ goComms }}" style="padding:13px;border-radius:11px;text-decoration:none;display:flex;gap:13px;align-items:baseline;transition:background 0.18s" style-hover="background:#e2eff6">
                 <span style="font-family:'Space Mono',monospace;font-size:10px;color:#3f87a6">01</span>
                 <span style="display:flex;flex-direction:column;gap:4px">
@@ -224,29 +253,57 @@
                   <span style="font-size:12px;color:#6b7d78">Featured: the C‑PIMTD framework</span>
                 </span>
               </a>
+<a href="#" sc-camel-on-click="{{ goEthics }}" style="padding:13px;border-radius:11px;text-decoration:none;display:flex;gap:13px;align-items:baseline;transition:background 0.18s" style-hover="background:#e2eff6">
+                <span style="font-family:'Space Mono',monospace;font-size:10px;color:#3f87a6">04</span>
+                <span style="display:flex;flex-direction:column;gap:4px">
+                  <span style="font-family:'Instrument Serif',serif;font-size:19px;color:#1b302c">Ethical Research Practices</span>
+                  <span style="font-size:12px;color:#6b7d78">Featured: Animal Investigation Blog</span>
+                </span>
+              </a>
+<a href="#" sc-camel-on-click="{{ goResearch }}" style="padding:13px;border-radius:11px;text-decoration:none;display:flex;gap:13px;align-items:baseline;transition:background 0.18s" style-hover="background:#e2eff6">
+                <span style="font-family:'Space Mono',monospace;font-size:10px;color:#3f87a6">05</span>
+                <span style="display:flex;flex-direction:column;gap:4px">
+                  <span style="font-family:'Instrument Serif',serif;font-size:19px;color:#1b302c">Designing, Interpreting, and Analyzing Medical Science Research</span>
+                  <span style="font-size:12px;color:#6b7d78">Featured: model organisms, critical appraisal &amp; protein analysis</span>
+                </span>
+              </a>
+<a href="#" sc-camel-on-click="{{ goDataScience }}" style="padding:13px;border-radius:11px;text-decoration:none;display:flex;gap:13px;align-items:baseline;transition:background 0.18s" style-hover="background:#e2eff6">
+                <span style="font-family:'Space Mono',monospace;font-size:10px;color:#3f87a6">06</span>
+                <span style="display:flex;flex-direction:column;gap:4px">
+                  <span style="font-family:'Instrument Serif',serif;font-size:19px;color:#1b302c">Data Science</span>
+                  <span style="font-size:12px;color:#6b7d78">Featured: R coding practice for an oral assessment</span>
+                </span>
+              </a>
             </div>
           </sc-if>
         </div>
 
         <div style="position:relative" sc-camel-on-mouse-enter="{{ openRotations }}" sc-camel-on-mouse-leave="{{ closeMenus }}">
-          <button sc-camel-on-click="{{ toggleRotations }}" style="position:relative;display:flex;align-items:center;gap:8px;padding:11px 15px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#3a4b47;background:none;border:0;border-radius:8px;cursor:pointer;transition:background 0.2s,color 0.2s" style-hover="background:#e6f2ee;color:#2f5f57">
+          <button sc-camel-on-click="{{ openRotations }}" style="position:relative;display:flex;align-items:center;gap:8px;padding:11px 15px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#3a4b47;background:none;border:0;border-radius:8px;cursor:pointer;transition:background 0.2s,color 0.2s" style-hover="background:#e6f2ee;color:#2f5f57">
             Applied Projects<span style="font-size:8px;color:#3f87a6">▼</span>
             <sc-if value="{{ inRotations }}"><span style="position:absolute;left:15px;right:26px;bottom:4px;height:2px;background:#3f87a6;border-radius:2px"></span></sc-if>
           </button>
           <sc-if value="{{ rotationsOpen }}">
             <div style="position:absolute;top:calc(100% + 6px);right:0;width:312px;padding:10px;background:#ffffff;border:1px solid #d7e5e2;border-radius:16px;box-shadow:0 22px 50px -24px rgba(27,48,44,0.28);display:flex;flex-direction:column;gap:2px;animation:vjs-pop 0.18s ease-out both">
               <a href="#" sc-camel-on-click="{{ goCommunity }}" style="padding:14px;border-radius:11px;text-decoration:none;display:flex;gap:13px;align-items:baseline;transition:background 0.18s" style-hover="background:#e6f2ee">
-                <span style="font-family:'Space Mono',monospace;font-size:10px;color:#3f87a6">04</span>
+                <span style="font-family:'Space Mono',monospace;font-size:10px;color:#3f87a6">07</span>
                 <span style="display:flex;flex-direction:column;gap:4px">
                   <span style="font-family:'Instrument Serif',serif;font-size:19px;color:#1b302c">Community Rotation</span>
                   <span style="font-size:12px;color:#6b7d78">The Kidney Foundation of Canada</span>
                 </span>
               </a>
               <a href="#" sc-camel-on-click="{{ goCapstone }}" style="padding:14px;border-radius:11px;text-decoration:none;display:flex;gap:13px;align-items:baseline;transition:background 0.18s" style-hover="background:#e6f2ee">
-                <span style="font-family:'Space Mono',monospace;font-size:10px;color:#3f87a6">05</span>
+                <span style="font-family:'Space Mono',monospace;font-size:10px;color:#3f87a6">08</span>
                 <span style="display:flex;flex-direction:column;gap:4px">
                   <span style="font-family:'Instrument Serif',serif;font-size:19px;color:#1b302c">Capstone</span>
                   <span style="font-size:12px;color:#6b7d78">Premature menopause after chemotherapy</span>
+                </span>
+              </a>
+<a href="#" sc-camel-on-click="{{ goBasicScience }}" style="padding:14px;border-radius:11px;text-decoration:none;display:flex;gap:13px;align-items:baseline;transition:background 0.18s" style-hover="background:#e6f2ee">
+                <span style="font-family:'Space Mono',monospace;font-size:10px;color:#3f87a6">09</span>
+                <span style="display:flex;flex-direction:column;gap:4px">
+                  <span style="font-family:'Instrument Serif',serif;font-size:19px;color:#1b302c">Basic Science</span>
+                  <span style="font-size:12px;color:#6b7d78">Featured work coming soon</span>
                 </span>
               </a>
             </div>
@@ -446,12 +503,36 @@
               </span>
               <span style="font-family:'Space Mono',monospace;font-size:18px;color:#3f87a6">→</span>
             </a>
+<a href="#" sc-camel-on-click="{{ goEthics }}" style="display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;padding:28px 22px;border-bottom:1px solid #d7e5e2;text-decoration:none;border-radius:14px;transition:background 0.22s,padding-left 0.22s" style-hover="background:#e2eff6;padding-left:32px">
+              <span style="font-family:'Space Mono',monospace;font-size:12px;color:#3f87a6">04</span>
+              <span style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-family:'Instrument Serif',serif;font-size:34px;line-height:1.1;color:#1b302c">Ethical Research Practices</span>
+                <span style="font-size:14px;color:#6b7d78">Featured: Animal Investigation Blog</span>
+              </span>
+              <span style="font-family:'Space Mono',monospace;font-size:18px;color:#3f87a6">→</span>
+            </a>
+<a href="#" sc-camel-on-click="{{ goResearch }}" style="display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;padding:28px 22px;border-bottom:1px solid #d7e5e2;text-decoration:none;border-radius:14px;transition:background 0.22s,padding-left 0.22s" style-hover="background:#e2eff6;padding-left:32px">
+              <span style="font-family:'Space Mono',monospace;font-size:12px;color:#3f87a6">05</span>
+              <span style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-family:'Instrument Serif',serif;font-size:34px;line-height:1.1;color:#1b302c">Designing, Interpreting, and Analyzing Medical Science Research</span>
+                <span style="font-size:14px;color:#6b7d78">Featured: model organisms, critical appraisal &amp; protein analysis</span>
+              </span>
+              <span style="font-family:'Space Mono',monospace;font-size:18px;color:#3f87a6">→</span>
+            </a>
+<a href="#" sc-camel-on-click="{{ goDataScience }}" style="display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;padding:28px 22px;border-bottom:1px solid #d7e5e2;text-decoration:none;border-radius:14px;transition:background 0.22s,padding-left 0.22s" style-hover="background:#e2eff6;padding-left:32px">
+              <span style="font-family:'Space Mono',monospace;font-size:12px;color:#3f87a6">06</span>
+              <span style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-family:'Instrument Serif',serif;font-size:34px;line-height:1.1;color:#1b302c">Data Science</span>
+                <span style="font-size:14px;color:#6b7d78">Featured: R coding practice for an oral assessment</span>
+              </span>
+              <span style="font-family:'Space Mono',monospace;font-size:18px;color:#3f87a6">→</span>
+            </a>
           </div>
         </sc-if>
         <sc-if value="{{ showRotations }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;flex-direction:column;animation:vjs-fade 0.3s ease-out both">
             <a href="#" sc-camel-on-click="{{ goCommunity }}" style="display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;padding:28px 22px;border-bottom:1px solid #d7e5e2;text-decoration:none;border-radius:14px;transition:background 0.22s,padding-left 0.22s" style-hover="background:#e6f2ee;padding-left:32px">
-              <span style="font-family:'Space Mono',monospace;font-size:12px;color:#3f87a6">04</span>
+              <span style="font-family:'Space Mono',monospace;font-size:12px;color:#3f87a6">07</span>
               <span style="display:flex;flex-direction:column;gap:6px">
                 <span style="font-family:'Instrument Serif',serif;font-size:34px;line-height:1.1;color:#1b302c">Community Rotation</span>
                 <span style="font-size:14px;color:#6b7d78">The Kidney Foundation of Canada</span>
@@ -459,10 +540,18 @@
               <span style="font-family:'Space Mono',monospace;font-size:18px;color:#3f87a6">→</span>
             </a>
             <a href="#" sc-camel-on-click="{{ goCapstone }}" style="display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;padding:28px 22px;border-bottom:1px solid #d7e5e2;text-decoration:none;border-radius:14px;transition:background 0.22s,padding-left 0.22s" style-hover="background:#e6f2ee;padding-left:32px">
-              <span style="font-family:'Space Mono',monospace;font-size:12px;color:#3f87a6">05</span>
+              <span style="font-family:'Space Mono',monospace;font-size:12px;color:#3f87a6">08</span>
               <span style="display:flex;flex-direction:column;gap:6px">
                 <span style="font-family:'Instrument Serif',serif;font-size:34px;line-height:1.1;color:#1b302c">Capstone</span>
                 <span style="font-size:14px;color:#6b7d78">Survivorship care after chemotherapy-induced premature menopause</span>
+              </span>
+              <span style="font-family:'Space Mono',monospace;font-size:18px;color:#3f87a6">→</span>
+            </a>
+<a href="#" sc-camel-on-click="{{ goBasicScience }}" style="display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;padding:28px 22px;border-bottom:1px solid #d7e5e2;text-decoration:none;border-radius:14px;transition:background 0.22s,padding-left 0.22s" style-hover="background:#e6f2ee;padding-left:32px">
+              <span style="font-family:'Space Mono',monospace;font-size:12px;color:#3f87a6">09</span>
+              <span style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-family:'Instrument Serif',serif;font-size:34px;line-height:1.1;color:#1b302c">Basic Science</span>
+                <span style="font-size:14px;color:#6b7d78">Early kidney injury biomarkers: from literature to LC-MS</span>
               </span>
               <span style="font-family:'Space Mono',monospace;font-size:18px;color:#3f87a6">→</span>
             </a>
@@ -471,7 +560,7 @@
         <sc-if value="{{ showSeminar }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;flex-direction:column;animation:vjs-fade 0.3s ease-out both">
             <a href="#" sc-camel-on-click="{{ goSeminar }}" style="display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;padding:28px 22px;border-bottom:1px solid #d7e5e2;text-decoration:none;border-radius:14px;transition:background 0.22s,padding-left 0.22s" style-hover="background:#e2eff6;padding-left:32px">
-              <span style="font-family:'Space Mono',monospace;font-size:12px;color:#3f87a6">06</span>
+              <span style="font-family:'Space Mono',monospace;font-size:12px;color:#3f87a6">10</span>
               <span style="display:flex;flex-direction:column;gap:6px">
                 <span style="font-family:'Instrument Serif',serif;font-size:34px;line-height:1.1;color:#1b302c">Seminar Series</span>
                 <span style="font-size:14px;color:#6b7d78">Nine Fridays, nine different talks</span>
@@ -483,7 +572,7 @@
         <sc-if value="{{ showLab }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;flex-direction:column;animation:vjs-fade 0.3s ease-out both">
             <a href="#" sc-camel-on-click="{{ goLab }}" style="display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;padding:28px 22px;border-bottom:1px solid #d7e5e2;text-decoration:none;border-radius:14px;transition:background 0.22s,padding-left 0.22s" style-hover="background:#e2eff6;padding-left:32px">
-              <span style="font-family:'Space Mono',monospace;font-size:12px;color:#3f87a6">07</span>
+              <span style="font-family:'Space Mono',monospace;font-size:12px;color:#3f87a6">11</span>
               <span style="display:flex;flex-direction:column;gap:6px">
                 <span style="font-family:'Instrument Serif',serif;font-size:34px;line-height:1.1;color:#1b302c">Laboratory Skills</span>
                 <span style="font-size:14px;color:#6b7d78">Eight techniques I bring to the lab bench</span>
@@ -529,54 +618,125 @@
   <main data-screen-label="Community Rotation" style="animation:vjs-page 0.45s ease-out both">
     <section style="background:#e6f2ee">
       <div style="max-width:1300px;margin:0 auto;padding:72px 40px 68px;display:flex;flex-direction:column;gap:24px">
-        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#3f87a6">04 · Community rotation</span>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#3f87a6">07 · Community rotation · September–December 2026</span>
         <h1 style="margin:0;font-family:'Instrument Serif',serif;font-size:78px;font-weight:400;line-height:0.98;letter-spacing:-0.03em;color:#1b302c;max-width:20ch;text-wrap:balance">The Kidney Foundation of Canada</h1>
-        <p style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;line-height:1.4;color:#2f5f57;max-width:34ch">Some real-life in action work</p>
+        <p style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;line-height:1.4;color:#2f5f57;max-width:34ch">Supporting kidney health through fundraising, education, and community outreach.</p>
       </div>
     </section>
 
     <section style="max-width:1300px;margin:0 auto;padding:0 40px">
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:-36px">
-        <div style="position:relative;aspect-ratio:21/9;border-radius:20px;overflow:hidden;background:#dbeef2;box-shadow:0 24px 60px -34px rgba(27,48,44,0.35)">
-          <image-slot id="v2-community-hero" shape="rect" radius="0" placeholder="WIDE SHOT from the rotation — a site visit, an event, or your team" src="assets/img/community-hero.webp"></image-slot>
-        </div>
-        <span style="font-family: 'Space Mono',monospace; font-size: 10px; letter-spacing: 0.1em; color: #6b7d78; text-align: right">The Kidney Foundation, non-profit organization, London, ON</span>
-      </div>
+      <figure style="margin:-30px 0 0;position:relative;display:flex;flex-direction:column;gap:12px">
+        <img src="assets/img/community-rotation/kidney-walk-team.png" alt="Our Kidney Walk team gathered outdoors at the fundraising event" style="display:block;width:100%;max-height:520px;object-fit:cover;border-radius:22px">
+      </figure>
     </section>
-
-    <section style="max-width:1300px;margin:0 auto;padding:80px 40px 0">
-      <div style="display:grid;grid-template-columns:260px 1fr;gap:64px;align-items:start">
-        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#3f87a6;position:sticky;top:120px">WHAT IT IS</span>
-        <div style="display:flex;flex-direction:column;gap:24px;max-width:64ch">
-          <p style="margin:0;font-size:19px;line-height:1.68;color:#3a4b47;text-wrap:pretty">I am paired with a national patient organization that supports people living with kidney disease and funds research toward better treatment.</p>
-          <p style="margin:0;font-size:19px;line-height:1.68;color:#3a4b47;text-wrap:pretty">Working with a charity rather than a lab changed the questions. Not <em>what do the data show</em>, but instead who needs to hear this, in what words, and what can they act on once they have it?</p>
-          <div style="padding:28px 32px;background:#e2eff6;border-radius:16px">
-            <p style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;line-height:1.4;color:#1b302c;text-wrap:pretty">Community organizations hold knowledge that never reaches a journal — what a treatment costs a family in hours, which parts of a care plan quietly get dropped.</p>
-          </div>
-          
+    <section style="max-width:1300px;margin:0 auto;padding:64px 40px 0">
+      <div class="vjs-community-overview" style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start">
+        <h2 style="margin:0;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;font-size:11px;font-weight:400;color:#3f87a6">The rotation</h2>
+        <div style="display:flex;flex-direction:column;gap:22px;max-width:70ch">
+          <p style="margin:0;font-size:17px;line-height:1.65;color:#3a4b47;text-wrap:pretty">I worked in a team of three with the Kidney Foundation of Canada’s London community team, supported by Carl Cadogan, Senior Regional Manager of Community and Fund Development. Regular partner meetings helped us identify practical ways to support fundraising, patient education, and public awareness.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:#3a4b47;text-wrap:pretty">For each patient-focused initiative the Kidney Foundation of Canada wanted to run, we identified the barriers patients might face and developed solutions to address them. This guided our decisions about communication, materials, and event logistics.</p>
         </div>
       </div>
     </section>
-
-    <section style="max-width:1300px;margin:0 auto;padding:72px 40px 0">
-      <div style="display:grid;grid-template-columns:260px 1fr;gap:64px;align-items:start">
-        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#3f87a6">WHAT I DO</span>
-        <div style="display:grid;grid-template-columns:1fr 0.8fr;gap:28px;align-items:start">
-          <p style="margin:0;font-size:17px;line-height:1.7;color:#6b7d78;text-wrap:pretty">My team and I are paired with Dr. Carl Codagan, Senior Regional Manager of the London Ontario Kidney Foundation.&nbsp;<br><br>Right now my team and I are...<br>-<br>-<br>-<br>-<br></p>
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div style="position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#e6f2ee">
-              <image-slot id="v2-community-2" shape="rect" radius="0" placeholder="MATERIALS OR SPACE — a poster, resource, or the office"></image-slot>
+    <section style="max-width:1300px;margin:0 auto;padding:72px 40px 0;display:flex;flex-direction:column;gap:32px">
+      <h2 style="margin:0;font-family:'Instrument Serif',serif;font-size:44px;font-weight:400;color:#1b302c">Featured work</h2>
+      <article aria-label="Kidney Walk fundraising" style="padding:clamp(24px,4vw,40px);background:#e6f2ee;border-radius:24px;display:flex;flex-direction:column;gap:24px">
+        <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Fundraising · Kidney Walk</span>
+        <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:clamp(34px,4vw,50px);font-weight:400;line-height:1.08;color:#1b302c">Bringing a team together for kidney health</h3>
+        <p style="margin:0;font-size:17px;line-height:1.65;color:#3a4b47;text-wrap:pretty">The Kidney Walk gave us a way to bring people together around the Foundation’s work. Our team’s fundraising page recorded $3,075 raised against a $2,500 goal, with 17 team members. The shared effort connected fundraising with learning about the people and services the Foundation supports.</p>
+        <figure style="margin:0;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+          <img src="assets/img/community-rotation/kidney-walk-results.png" alt="Kidney Walk team fundraising record: $2,500 goal, $3,075 raised, 17 members, and five members reaching their goal" style="display:block;width:100%;max-width:580px;height:auto;border-radius:12px">
+          <figcaption style="font-size:13px;color:#6b7d78">Team fundraising results shown in our rotation presentation.</figcaption>
+        </figure>
+      </article>
+      <article aria-label="Patient seminar promotion and resources" style="padding:clamp(24px,4vw,40px);background:#ffffff;border:1px solid #d7e5e2;border-top:3px solid #3f87a6;border-radius:24px;display:flex;flex-direction:column;gap:28px">
+        <div class="vjs-community-pair" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start">
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Education · Patient seminar</span>
+            <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:clamp(34px,4vw,48px);font-weight:400;line-height:1.08;color:#1b302c">Making patient education easier to find and revisit</h3>
+            <p style="margin:0;font-size:17px;line-height:1.65;color:#3a4b47;text-wrap:pretty">Low patient turnout and limited awareness shaped our work for the annual patient seminar. Our team used social media posts, event reminders, and a take-home flyer to explain what participants could expect and how to get involved.</p>
+            <p style="margin:0;font-size:17px;line-height:1.65;color:#3a4b47;text-wrap:pretty">We also supported a seminar video and a broader speaker lineup, including Dr. Urquhart. The materials connected the event itself with information patients could return to afterward.</p>
+            <div style="padding:22px;background:#e6f2ee;border-radius:16px;display:flex;flex-direction:column;gap:10px">
+              <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">The communication challenge</span>
+              <p style="margin:0;font-size:17px;line-height:1.65;color:#3a4b47;text-wrap:pretty;font-size:16px">A useful event needs a clear invitation. We focused on making the purpose, schedule, and next steps visible across the promotional posts and printed materials.</p>
             </div>
-            <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#6b7d78">FIG. 02 — square, 1:1</span>
+          </div>
+          <figure style="margin:0;min-width:0;display:flex;flex-direction:column;gap:14px">
+            <div style="overflow:hidden;border-radius:18px;background:#e2eff6"><div style="display:flex;transition:transform 0.35s ease-out;transform:{{ communityPostShift }}">
+              <div style="flex:0 0 100%;min-width:0;height:420px;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box"><img src="assets/img/community-rotation/seminar-poster.png" alt="Innovations in Kidney Care patient seminar event promotion" style="display:block;max-width:100%;max-height:100%;object-fit:contain"></div>
+              <div style="flex:0 0 100%;min-width:0;height:420px;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box"><img src="assets/img/community-rotation/seminar-expectations.png" alt="What to expect at the patient education seminar" style="display:block;max-width:100%;max-height:100%;object-fit:contain"></div>
+              <div style="flex:0 0 100%;min-width:0;height:420px;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box"><img src="assets/img/community-rotation/seminar-agenda.png" alt="Patient education seminar agenda" style="display:block;max-width:100%;max-height:100%;object-fit:contain"></div>
+              <div style="flex:0 0 100%;min-width:0;height:420px;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box"><img src="assets/img/community-rotation/seminar-reminder.png" alt="Patient seminar registration reminder" style="display:block;max-width:100%;max-height:100%;object-fit:contain"></div>
+            </div></div>
+            <div style="display:flex;justify-content:center;align-items:center;gap:14px">
+              <button aria-label="Previous seminar post" sc-camel-on-click="{{ communityPostPrev }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;cursor:pointer">←</button>
+              <span aria-live="polite" style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">{{ communityPostCounter }}</span>
+              <button aria-label="Next seminar post" sc-camel-on-click="{{ communityPostNext }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;cursor:pointer">→</button>
+            </div>
+            <figcaption style="font-size:13px;line-height:1.5;color:#6b7d78">Patient seminar promotional materials extracted from our presentation.</figcaption>
+          </figure>
+        </div>
+        <details style="padding:18px 22px;background:#e6f2ee;border-radius:14px">
+          <summary style="cursor:pointer;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#2f5f57">Seminar handout</summary>
+          <div style="display:flex;flex-direction:column;gap:22px;margin-top:20px">
+            <figure style="margin:0;display:flex;flex-direction:column;gap:10px"><img src="assets/img/community-rotation/seminar-flyer-inside.png" alt="Inside of the seminar flyer, featuring the agenda and speaker introductions" style="display:block;width:100%;height:auto;border-radius:12px"><figcaption style="font-size:13px;color:#6b7d78">Inside · Agenda and speakers</figcaption></figure>
+            <figure style="margin:0;display:flex;flex-direction:column;gap:10px"><img src="assets/img/community-rotation/seminar-flyer-outside.png" alt="Outside of the seminar flyer, with the event cover, upcoming events, and ways to support the Foundation" style="display:block;width:100%;height:auto;border-radius:12px"><figcaption style="font-size:13px;color:#6b7d78">Outside · Event information and community resources</figcaption></figure>
+          </div>
+        </details>
+        <details style="padding:18px 22px;background:#e2eff6;border-radius:14px">
+          <summary style="cursor:pointer;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#2f5f57">At the seminar</summary>
+          <div class="vjs-community-pair" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px">
+            <figure style="margin:0;display:flex;flex-direction:column;gap:10px"><img src="assets/img/community-rotation/seminar-event.png" alt="A speaker presenting to attendees at the patient seminar" style="display:block;width:100%;height:auto;border-radius:12px"><figcaption style="font-size:13px;color:#6b7d78">The patient education seminar</figcaption></figure>
+            <figure style="margin:0;display:flex;flex-direction:column;gap:10px"><img src="assets/img/community-rotation/seminar-recording.png" alt="Preview image of the seminar recording about medications and chronic kidney disease" style="display:block;width:100%;height:auto;border-radius:12px"><figcaption style="font-size:13px;color:#6b7d78">Patient Seminar Recorded Session</figcaption></figure>
+          </div>
+        </details>
+      </article>
+      <article aria-label="Kidney-themed sticker designs" style="padding:clamp(24px,4vw,40px);background:#e2eff6;border-radius:24px;display:flex;flex-direction:column;gap:24px">
+        <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Outreach · Sticker designs</span>
+        <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:clamp(34px,4vw,48px);font-weight:400;line-height:1.08;color:#1b302c">Small designs to start a conversation</h3>
+        <p style="margin:0;font-size:17px;line-height:1.65;color:#3a4b47;text-wrap:pretty">The Foundation needed low-cost items for community tabling events. Our team developed kidney-themed sticker concepts using humour and encouraging messages, giving people something approachable to engage with and take away.</p>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;justify-content:center;gap:16px">
+          <figure style="margin:0;padding:16px;flex:0 1 calc((100% - 48px) / 4);max-width:190px;min-width:0;box-sizing:border-box;background:#ffffff;border:1px solid #d7e5e2;border-radius:18px;display:flex;align-items:center;justify-content:center"><img src="assets/img/community-rotation/sticker-together.png" alt="Kidney-themed sticker design: Better together" style="display:block;width:100%;height:clamp(110px,18vw,180px);object-fit:contain"></figure>
+          <figure style="margin:0;padding:16px;flex:0 1 calc((100% - 48px) / 4);max-width:190px;min-width:0;box-sizing:border-box;background:#ffffff;border:1px solid #d7e5e2;border-radius:18px;display:flex;align-items:center;justify-content:center"><img src="assets/img/community-rotation/sticker-stronger.png" alt="Kidney-themed sticker design: Stronger than kidney disease" style="display:block;width:100%;height:clamp(110px,18vw,180px);object-fit:contain"></figure>
+          <figure style="margin:0;padding:16px;flex:0 1 calc((100% - 48px) / 4);max-width:190px;min-width:0;box-sizing:border-box;background:#ffffff;border:1px solid #d7e5e2;border-radius:18px;display:flex;align-items:center;justify-content:center"><img src="assets/img/community-rotation/sticker-donor.png" alt="Kidney-themed sticker design: Certified Kidney Donor" style="display:block;width:100%;height:clamp(110px,18vw,180px);object-fit:contain"></figure>
+          </div>
+          <div style="display:flex;justify-content:center;gap:16px">
+          <figure style="margin:0;padding:16px;flex:0 1 calc((100% - 48px) / 4);max-width:190px;min-width:0;box-sizing:border-box;background:#ffffff;border:1px solid #d7e5e2;border-radius:18px;display:flex;align-items:center;justify-content:center"><img src="assets/img/community-rotation/sticker-learning.png" alt="Kidney-themed sticker design: Nephron-stop learning" style="display:block;width:100%;height:clamp(110px,18vw,180px);object-fit:contain"></figure>
+          <figure style="margin:0;padding:16px;flex:0 1 calc((100% - 48px) / 4);max-width:190px;min-width:0;box-sizing:border-box;background:#ffffff;border:1px solid #d7e5e2;border-radius:18px;display:flex;align-items:center;justify-content:center"><img src="assets/img/community-rotation/sticker-filter.png" alt="Kidney-themed sticker design: I have no filter" style="display:block;width:100%;height:clamp(110px,18vw,180px);object-fit:contain"></figure>
+          <figure style="margin:0;padding:16px;flex:0 1 calc((100% - 48px) / 4);max-width:190px;min-width:0;box-sizing:border-box;background:#ffffff;border:1px solid #d7e5e2;border-radius:18px;display:flex;align-items:center;justify-content:center"><img src="assets/img/community-rotation/sticker-positive.png" alt="Kidney-themed sticker design: Filter the negativity" style="display:block;width:100%;height:clamp(110px,18vw,180px);object-fit:contain"></figure>
+          <figure style="margin:0;padding:16px;flex:0 1 calc((100% - 48px) / 4);max-width:190px;min-width:0;box-sizing:border-box;background:#ffffff;border:1px solid #d7e5e2;border-radius:18px;display:flex;align-items:center;justify-content:center"><img src="assets/img/community-rotation/sticker-laughing.png" alt="Kidney-themed sticker design: Nephron-stop laughing" style="display:block;width:100%;height:clamp(110px,18vw,180px);object-fit:contain"></figure>
           </div>
         </div>
+      </article>
+    </section>
+    <section style="max-width:1300px;margin:0 auto;padding:72px 40px 0;display:flex;flex-direction:column;gap:24px">
+      <h2 style="margin:0;font-family:'Instrument Serif',serif;font-size:44px;font-weight:400;color:#1b302c">What’s coming next</h2>
+      <div class="vjs-community-pair" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px">
+        <article style="padding:28px;border-top:2px solid #2f5f57;display:flex;flex-direction:column;gap:16px">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Kidney Club conference</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:32px;font-weight:400;color:#1b302c">Connecting students with kidney health</h3>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:#3a4b47;text-wrap:pretty;font-size:16px">Our conference plan brings together clinical perspectives, research, patient experiences, questions, and networking. Interactive elements and outreach aim to strengthen student engagement with the Western Kidney Club. The presentation’s timeline plans the event for March 2, 2027.</p>
+          <details><summary style="cursor:pointer;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#2f5f57">Planning timeline</summary><img src="assets/img/community-rotation/conference-timeline.png" alt="Conference planning timeline from October 2026 to March 2, 2027" style="display:block;width:100%;height:auto;margin-top:18px;background:#fff;border-radius:12px"></details>
+        </article>
+        <article style="padding:28px;border-top:2px solid #3f87a6;display:flex;flex-direction:column;gap:16px">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Cook with Nina</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:32px;font-weight:400;color:#1b302c">Making food education more accessible</h3>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:#3a4b47;text-wrap:pretty;font-size:16px">We explored an at-home cooking event with Nina Roy, including kidney-friendly alternatives to familiar seasonings and ingredient kits. The plan considers preparation, kit assembly, distribution, event delivery, and follow-up, with culturally sensitive options and access in mind.</p>
+          <details><summary style="cursor:pointer;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#2f5f57">Event workflow</summary><img src="assets/img/community-rotation/cooking-workflow.png" alt="Cooking event workflow: planning and preparation, kit assembly, distribution, event delivery, and follow-up" style="display:block;width:100%;max-width:420px;height:auto;margin:18px auto 0;background:#fff;border-radius:12px"></details>
+        </article>
       </div>
     </section>
-
+    <section style="max-width:1300px;margin:0 auto;padding:64px 40px 0">
+      <div style="padding:32px;background:#2f5f57;border-radius:22px;display:flex;flex-direction:column;gap:16px">
+        <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#a9d4c6">What I took forward</span>
+        <p style="margin:0;font-size:19px;line-height:1.65;color:#e6f2ee;text-wrap:pretty">This rotation made the practical side of patient support more visible: transportation, food, access to events, and the work made possible by volunteers and sponsorship. Planning community activities meant considering how people would hear about them, take part, and use the information afterward.</p>
+      </div>
+    </section>
     <section style="max-width:1300px;margin:0 auto;padding:96px 40px 110px">
       <a href="#" sc-camel-on-click="{{ goCapstone }}" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:38px 40px;background:#2f5f57;border-radius:22px;text-decoration:none;transition:transform 0.25s,background 0.25s" style-hover="background:#3a7268;transform:translateY(-3px)">
         <span style="display:flex;flex-direction:column;gap:8px">
-          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a9d4c6">Next · 05</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a9d4c6">Next · 08</span>
           <span style="font-family:'Instrument Serif',serif;font-size:38px;line-height:1.1;color:#ffffff">Capstone</span>
         </span>
         <span style="font-family:'Space Mono',monospace;font-size:22px;color:#a9d4c6">→</span>
@@ -589,7 +749,7 @@
   <main data-screen-label="Capstone" style="animation:vjs-page 0.45s ease-out both">
     <section style="background:#e6f2ee">
       <div style="max-width:1300px;margin:0 auto;padding:72px 40px 68px;display:flex;flex-direction:column;gap:24px">
-        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#3f87a6">05 · Capstone · in progress</span>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#3f87a6">08 · Capstone · in progress</span>
         <h1 style="margin:0;font-family:'Instrument Serif',serif;font-size:84px;font-weight:400;line-height:0.98;letter-spacing:-0.03em;color:#1b302c;max-width:18ch;text-wrap:balance">Care that continues even when treatment ends</h1>
         <p style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;line-height:1.4;color:#2f5f57;max-width:40ch">Chemotherapy can push someone into menopause decades early. Survivorship care is it's own challenge for navigating what happens next.</p>
       </div>
@@ -613,7 +773,7 @@
         <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#3f87a6">WHERE WE ARE — NAVIGATE EACH STAGE</span>
         <span style="font-family:'Space Mono',monospace;font-size:11px;color:#6b7d78">Team of three</span>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-top:26px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;padding-top:26px">
         <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
           <button sc-camel-on-click="{{ s.pick }}" style="text-align:left;padding:22px;border:1px solid #d7e5e2;border-radius:16px;cursor:pointer;display:flex;flex-direction:column;gap:12px;transition:transform 0.2s,box-shadow 0.2s;background:{{ s.bg }};color:{{ s.fg }}" style-hover="transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(27,48,44,0.4)">
             <span style="display:flex;align-items:center;justify-content:space-between;gap:10px">
@@ -628,6 +788,46 @@
         <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#3f87a6">{{ stepStatus }}</span>
         <p style="margin:0;font-family:'Instrument Serif',serif;font-size:30px;line-height:1.28;color:#1b302c">{{ stepName }}</p>
         <p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;max-width:70ch;text-wrap:pretty">{{ stepDetail }}</p>
+        <sc-if value="{{ isLiteratureStage }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:16px">
+            <div style="padding:26px;background:#fff;border-radius:16px">
+              <h3 style="margin:0 0 12px;font-family:'Instrument Serif',serif;font-size:28px;color:#1b302c">Understanding the challenges</h3>
+              <p style="margin:0;font-size:17px;line-height:1.7;color:#3a4b47">Our literature review connected the biomedical effects of early menopause with fertility concerns, psychological well-being, relationships, and the transition from cancer treatment to ongoing care.</p>
+            </div>
+            <div style="padding:26px;background:#e6f2ee;border-radius:16px">
+              <h3 style="margin:0 0 12px;font-family:'Instrument Serif',serif;font-size:28px;color:#1b302c">Mapping the care landscape</h3>
+              <p style="margin:0;font-size:17px;line-height:1.7;color:#3a4b47">The environmental scan examined Canadian support programs, provider responsibilities, and funding and policy barriers. A public description of a service does not necessarily show whether it addresses early menopause or evaluates its outcomes.</p>
+            </div>
+          </div>
+          <details style="margin-top:18px;padding:20px;background:#fff;border-radius:14px">
+            <summary style="cursor:pointer;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#2f5f57">Read Milestone 1</summary>
+            <iframe loading="lazy" title="Milestone 1: Literature review and environmental scan" src="assets/work/capstone/milestone-1.pdf" style="display:block;width:100%;height:650px;border:0;margin-top:18px;background:#fff"></iframe>
+          </details>
+        </sc-if>
+        <sc-if value="{{ isSystematicStage }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:16px;align-items:start">
+            <div class="vjs-review-figure-card" style="padding:26px;background:#fff;border-radius:16px">
+              <h3 style="margin:0 0 12px;font-family:'Instrument Serif',serif;font-size:28px;color:#1b302c">PRISMA: Making study selection visible</h3>
+              <p style="margin:0 0 18px;font-size:17px;line-height:1.7;color:#3a4b47">Our flow diagram documents the path from PubMed and Scopus searches through duplicate removal, screening, and full-text decisions. It makes the selection process and reasons for exclusion visible.</p>
+              <details>
+                <summary style="cursor:pointer;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#2f5f57">Expand PRISMA flow diagram</summary>
+                <figure style="margin:18px 0 0"><img src="assets/img/capstone/prisma-flow.png" alt="Original PRISMA study selection flow diagram from Milestone 2" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption style="margin-top:10px;font-size:13px;line-height:1.5;color:#6b7d78">Milestone 2 · Figure 2 · original diagram</figcaption></figure>
+              </details>
+            </div>
+            <div class="vjs-review-figure-card" style="padding:26px;background:#e6f2ee;border-radius:16px">
+              <h3 style="margin:0 0 12px;font-family:'Instrument Serif',serif;font-size:28px;color:#1b302c">JBI: Bringing two kinds of evidence together</h3>
+              <p style="margin:0 0 18px;font-size:17px;line-height:1.7;color:#3a4b47">Using JBI’s convergent segregated approach, we synthesized quantitative and qualitative findings separately, then brought them together. This connected measured health outcomes with how survivors described their physical, emotional, and everyday experiences. Differences between studies were considered through narrative synthesis rather than statistical pooling.</p>
+              <details>
+                <summary style="cursor:pointer;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#2f5f57">Expand JBI method diagram</summary>
+                <figure style="margin:18px 0 0"><img src="assets/img/capstone/jbi-method.png" alt="JBI convergent segregated approach: separate quantitative and qualitative syntheses followed by integration" style="display:block;width:100%;height:auto;background:#fff;border-radius:8px"><figcaption style="margin-top:10px;font-size:13px;line-height:1.5;color:#6b7d78">Milestone 2 · Figure 1 · JBI approach</figcaption></figure>
+              </details>
+            </div>
+          </div>
+          <details style="margin-top:18px;padding:20px;background:#fff;border-radius:14px">
+            <summary style="cursor:pointer;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#2f5f57">Read Milestone 2</summary>
+            <iframe loading="lazy" title="Milestone 2: Systematic review" src="assets/work/capstone/milestone-2.pdf" style="display:block;width:100%;height:650px;border:0;margin-top:18px;background:#fff"></iframe>
+          </details>
+        </sc-if>
       </div>
     </section>
 
@@ -659,10 +859,10 @@
     </section>
 
     <section style="max-width:1300px;margin:0 auto;padding:96px 40px 110px">
-      <a href="#" sc-camel-on-click="{{ goSeminar }}" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:38px 40px;background:#2f5f57;border-radius:22px;text-decoration:none;transition:transform 0.25s,background 0.25s" style-hover="background:#3a7268;transform:translateY(-3px)">
+      <a href="#" sc-camel-on-click="{{ goBasicScience }}" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:38px 40px;background:#2f5f57;border-radius:22px;text-decoration:none;transition:transform 0.25s,background 0.25s" style-hover="background:#3a7268;transform:translateY(-3px)">
         <span style="display:flex;flex-direction:column;gap:8px">
-          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a9d4c6">Next · 06</span>
-          <span style="font-family:'Instrument Serif',serif;font-size:38px;line-height:1.1;color:#ffffff">Seminar Series</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a9d4c6">Next · 09</span>
+          <span style="font-family:'Instrument Serif',serif;font-size:38px;line-height:1.1;color:#ffffff">Basic Science</span>
         </span>
         <span style="font-family:'Space Mono',monospace;font-size:22px;color:#a9d4c6">→</span>
       </a>
@@ -1152,10 +1352,531 @@
     </section>
 
     <section style="max-width:1300px;margin:0 auto;padding:96px 40px 110px">
-      <a href="#" sc-camel-on-click="{{ goCommunity }}" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:38px 40px;background:#2f5f57;border-radius:22px;text-decoration:none;transition:transform 0.25s,background 0.25s" style-hover="background:#3a7268;transform:translateY(-3px)">
+      <a href="#" sc-camel-on-click="{{ goEthics }}" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:38px 40px;background:#2f5f57;border-radius:22px;text-decoration:none;transition:transform 0.25s,background 0.25s" style-hover="background:#3a7268;transform:translateY(-3px)">
         <span style="display:flex;flex-direction:column;gap:8px">
           <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a9d4c6">Next · 04</span>
+          <span style="font-family:'Instrument Serif',serif;font-size:38px;line-height:1.1;color:#ffffff">Ethical Research Practices</span>
+        </span>
+        <span style="font-family:'Space Mono',monospace;font-size:22px;color:#a9d4c6">→</span>
+      </a>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isEthics }}">
+  <main data-screen-label="Ethical Research Practices" style="animation:vjs-page 0.45s ease-out both">
+    <section style="background:#e2eff6">
+      <div style="max-width:1300px;margin:0 auto;padding:72px 40px 68px;display:flex;flex-direction:column;gap:24px">
+        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#2c6b86">04 · MSC SEPTEMBER 2026</span>
+        <h1 style="margin:0;font-family:'Instrument Serif',serif;font-size:clamp(40px,6vw,80px);font-weight:400;line-height:1.02;letter-spacing:-0.03em;color:#1b302c;max-width:24ch;text-wrap:balance">Ethical Research Practices</h1>
+        <p style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;line-height:1.4;color:#2f5f57">Thinking through consent, harm, and the limits of our own judgment.</p>
+      </div>
+    </section>
+    <section aria-label="Ethical Research Practices course overview" style="max-width:1300px;margin:0 auto;padding:76px 40px 0">
+      <div class="vjs-ethics-overview" style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:64px;align-items:start">
+        <h2 style="margin:0;font-family:'Space Mono',monospace;font-size:11px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:#3f87a6">The course overview</h2>
+        <div style="display:flex;flex-direction:column;gap:24px;max-width:64ch;min-width:0">
+          <p style="margin:0;font-size:19px;line-height:1.68;color:#3a4b47;text-wrap:pretty">Before this course, I strongly valued autonomy and respect for individuals, but had not fully considered how difficult those values can be to apply consistently in research. Through human and animal research cases, I learned to weigh consent, welfare, justice, scientific validity, and anticipated benefit when these priorities conflict.</p>
+          <p style="margin:0;font-size:19px;line-height:1.68;color:#3a4b47;text-wrap:pretty">I began looking beyond whether a study meets ethical requirements to ask how its design affects those involved. A consent form does not necessarily mean someone feels free to decline, especially when financial pressures or essential services are involved. Class discussions pushed me to examine my assumptions and explain my reasoning; feedback also taught me to make that reasoning clearer and more precise.</p>
+          <div style="padding:28px 32px;background:#2f5f57;border-radius:16px;display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#a9d4c6">Where my thinking was challenged</span>
+            <p style="margin:0;font-size:17px;line-height:1.68;color:#e6f2ee;text-wrap:pretty">Can scientific benefit justify harm to a living being that cannot give fully informed consent? My position on animal research did not change entirely, but my expectations for adequate justification became more complex, as ethical justification and personal moral acceptance are not necessarily the same thing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="max-width:1300px;margin:0 auto;padding:64px 40px 0;display:flex;flex-direction:column;gap:28px">
+      <h2 style="margin:0 0 8px;font-family:'Instrument Serif',serif;font-size:44px;font-weight:400;color:#1b302c">Featured work</h2>
+      <article class="{{ animalLayout }}" aria-label="Artifact 1: Animal Investigation Blog" style="padding:clamp(24px,4vw,44px);background:#ffffff;border:1px solid #d7e5e2;border-radius:24px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,0.8fr);align-items:start;gap:32px">
+        <div class="vjs-ethics-commentary" style="min-width:0;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:14px">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Animal Ethical Research · September 2026</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:clamp(32px,3.5vw,44px);font-weight:400;line-height:1.02;letter-spacing:-0.025em;color:#1b302c">Animal Investigation Blog</h3>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#3a4b47;text-wrap:pretty">If animals can say “no”, are we listening? I compared human and animal research ethics in a blog, using questions and conversational language to invite the reader into a difficult discussion about consent, welfare, and who decides.</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">What it taught me</span>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#3a4b47;text-wrap:pretty">Cooperation is not the same as informed consent. Interpreting an animal’s behaviour made me question whose judgment takes priority, and whether another model could answer the research question without animal use.</p>
+        </div>
+        <div style="padding:22px 24px;background:#2f5f57;border-radius:18px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#a9d4c6">The moment I’m proudest of</span>
+          <p style="margin:0;font-family:'Instrument Serif',serif;font-size:22px;line-height:1.4;color:#ffffff">Using a blog style to make a difficult ethical discussion accessible—and get the reader thinking.</p>
+        </div>
+        </div>
+        <figure aria-label="Animal Investigation Blog page carousel" style="margin:0;min-width:0;display:flex;flex-direction:column;gap:14px">
+          <div style="width:{{ animalWidth }};max-width:100%;margin:0 auto;border:1px solid #d7e5e2;border-radius:18px;overflow:hidden;background:#ffffff">
+            <div style="display:flex;transition:transform 0.35s ease-out;transform:{{ animalShift }}">
+              <a href="assets/img/animal-investigation-blog/page-2.png" target="_blank" rel="noopener" aria-label="Open blog page 1 full size" style="flex:0 0 100%;min-width:0;display:block">
+                <img src="assets/img/animal-investigation-blog/page-2.png" alt="Animal Investigation Blog — page 1 of 3" width="1020" height="1320" style="display:block;width:100%;height:auto">
+              </a>
+              <a href="assets/img/animal-investigation-blog/page-3.png" target="_blank" rel="noopener" aria-label="Open blog page 2 full size" style="flex:0 0 100%;min-width:0;display:block">
+                <img src="assets/img/animal-investigation-blog/page-3.png" alt="Animal Investigation Blog — page 2 of 3" width="1020" height="1320" style="display:block;width:100%;height:auto">
+              </a>
+              <a href="assets/img/animal-investigation-blog/page-4.png" target="_blank" rel="noopener" aria-label="Open blog page 3 full size" style="flex:0 0 100%;min-width:0;display:block">
+                <img src="assets/img/animal-investigation-blog/page-4.png" alt="Animal Investigation Blog — page 3 of 3" width="1020" height="1320" style="display:block;width:100%;height:auto">
+              </a>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px">
+            <button aria-label="Previous assignment page" sc-camel-on-click="{{ animalPrev }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;font-size:18px;cursor:pointer" style-hover="background:#e6f2ee">←</button>
+            <span aria-live="polite" style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">{{ animalCounter }}</span>
+            <button aria-label="Next assignment page" sc-camel-on-click="{{ animalNext }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;font-size:18px;cursor:pointer" style-hover="background:#e6f2ee">→</button>
+          </div>
+          <button sc-camel-on-click="{{ toggleanimalExpanded }}" aria-expanded="{{ animalExpanded }}" style="align-self:center;padding:10px 18px;background:#ffffff;border:1px solid #c3dbd5;border-radius:999px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#2f5f57;cursor:pointer" style-hover="background:#e6f2ee">{{ animalExpandLabel }}</button>
+          <figcaption style="text-align:center;font-size:13px;line-height:1.5;color:#6b7d78">Animal ethics assignment · September 15, 2026 · Select a page to view it full size.</figcaption>
+        </figure>
+      </article>
+      <article class="{{ reflectionLayout }}" aria-label="Artifact 2: Reflecting on Ethics" style="padding:clamp(24px,4vw,44px);background:#ffffff;border:1px solid #d7e5e2;border-radius:24px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,0.8fr);align-items:start;gap:32px">
+        <div class="vjs-ethics-commentary" style="min-width:0;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:14px">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Human Ethical Research · September 2026</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:clamp(32px,3.5vw,44px);font-weight:400;line-height:1.02;letter-spacing:-0.025em;color:#1b302c">Reflecting on Ethics</h3>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#3a4b47;text-wrap:pretty">I developed my own ethical research framework around autonomy, benefit, minimizing harm, and justice. The challenge was explaining how these principles could guide decisions while acknowledging where they conflict.</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">What it taught me</span>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#3a4b47;text-wrap:pretty">Balancing participant autonomy with protection from harm challenged me most. An informed participant may accept risks that a researcher considers unacceptable; my framework had to take both perspectives seriously.</p>
+        </div>
+        <div style="padding:22px 24px;background:#2f5f57;border-radius:18px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#a9d4c6">The moment I’m proudest of</span>
+          <p style="margin:0;font-family:'Instrument Serif',serif;font-size:22px;line-height:1.4;color:#ffffff">Creating an entire refinement framework while recognizing that every solution—including my own—still has limitations.</p>
+        </div>
+        </div>
+        <figure aria-label="Reflecting on Ethics page carousel" style="margin:0;min-width:0;display:flex;flex-direction:column;gap:14px">
+          <div style="width:{{ reflectionWidth }};max-width:100%;margin:0 auto;border:1px solid #d7e5e2;border-radius:18px;overflow:hidden;background:#ffffff">
+            <div style="display:flex;transition:transform 0.35s ease-out;transform:{{ reflectionShift }}">
+              <a href="assets/img/reflecting-on-ethics/page-1.png" target="_blank" rel="noopener" aria-label="Open reflection page 1 full size" style="flex:0 0 100%;min-width:0;display:block">
+                <img src="assets/img/reflecting-on-ethics/page-1.png" alt="Reflecting on Ethics — page 1 of 5" width="1020" height="1320" style="display:block;width:100%;height:auto">
+              </a>
+              <a href="assets/img/reflecting-on-ethics/page-2.png" target="_blank" rel="noopener" aria-label="Open reflection page 2 full size" style="flex:0 0 100%;min-width:0;display:block">
+                <img src="assets/img/reflecting-on-ethics/page-2.png" alt="Reflecting on Ethics — page 2 of 5" width="1020" height="1320" style="display:block;width:100%;height:auto">
+              </a>
+              <a href="assets/img/reflecting-on-ethics/page-3.png" target="_blank" rel="noopener" aria-label="Open reflection page 3 full size" style="flex:0 0 100%;min-width:0;display:block">
+                <img src="assets/img/reflecting-on-ethics/page-3.png" alt="Reflecting on Ethics — page 3 of 5" width="1020" height="1320" style="display:block;width:100%;height:auto">
+              </a>
+              <a href="assets/img/reflecting-on-ethics/page-4.png" target="_blank" rel="noopener" aria-label="Open reflection page 4 full size" style="flex:0 0 100%;min-width:0;display:block">
+                <img src="assets/img/reflecting-on-ethics/page-4.png" alt="Reflecting on Ethics — page 4 of 5" width="1020" height="1320" style="display:block;width:100%;height:auto">
+              </a>
+              <a href="assets/img/reflecting-on-ethics/page-5.png" target="_blank" rel="noopener" aria-label="Open reflection page 5 full size" style="flex:0 0 100%;min-width:0;display:block">
+                <img src="assets/img/reflecting-on-ethics/page-5.png" alt="Reflecting on Ethics — page 5 of 5" width="1020" height="1320" style="display:block;width:100%;height:auto">
+              </a>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px">
+            <button aria-label="Previous reflection page" sc-camel-on-click="{{ reflectionPrev }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;font-size:18px;cursor:pointer" style-hover="background:#e6f2ee">←</button>
+            <span aria-live="polite" style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">{{ reflectionCounter }}</span>
+            <button aria-label="Next reflection page" sc-camel-on-click="{{ reflectionNext }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;font-size:18px;cursor:pointer" style-hover="background:#e6f2ee">→</button>
+          </div>
+          <button sc-camel-on-click="{{ togglereflectionExpanded }}" aria-expanded="{{ reflectionExpanded }}" style="align-self:center;padding:10px 18px;background:#ffffff;border:1px solid #c3dbd5;border-radius:999px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#2f5f57;cursor:pointer" style-hover="background:#e6f2ee">{{ reflectionExpandLabel }}</button>
+          <figcaption style="text-align:center;font-size:13px;line-height:1.5;color:#6b7d78">Ethical research reflection · September 24, 2026 · Select a page to view it full size.</figcaption>
+        </figure>
+      </article>
+      <article class="{{ caseLayout }}" aria-label="Artifact 3: Community Research Ethics Case Study" style="padding:clamp(24px,4vw,44px);background:#ffffff;border:1px solid #d7e5e2;border-radius:24px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,0.8fr);align-items:start;gap:32px">
+        <div class="vjs-ethics-commentary" style="min-width:0;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:14px">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Case Study · October 2026</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:clamp(32px,3.5vw,44px);font-weight:400;line-height:1.02;letter-spacing:-0.025em;color:#1b302c">Community Research Ethics Case Study</h3>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#3a4b47;text-wrap:pretty">Now it was time to put ethical considerations into practice. I reviewed a proposed study on barriers to community food support, identified who could be affected, and proposed safeguards that would protect participants while allowing the research to continue.</p>
+        </div>
+
+        <div style="padding:22px 24px;background:#e6f2ee;border-radius:18px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">From principles to practice</span>
+          <ul style="margin:0;padding-left:20px;font-size:16px;line-height:1.6;color:#3a4b47">
+            <li><strong>Voluntary recruitment.</strong> Separate recruitment from food-service access so clients can decline without fearing a loss of support.</li>
+            <li><strong>Privacy and data access.</strong> Share aggregate or de-identified findings, with separate optional consent for service referrals.</li>
+            <li><strong>Sharing findings.</strong> Explain how results will be used and protect against identification through quotations or small groups.</li>
+          </ul>
+        </div>
+        </div>
+        <figure aria-label="Community Research Ethics Case Study page carousel" style="margin:0;min-width:0;display:flex;flex-direction:column;gap:14px">
+          <div style="width:{{ caseWidth }};max-width:100%;margin:0 auto;border:1px solid #d7e5e2;border-radius:18px;overflow:hidden;background:#ffffff">
+            <div style="display:flex;transition:transform 0.35s ease-out;transform:{{ caseShift }}">
+              <a href="assets/img/community-research-ethics/page-1.png" target="_blank" rel="noopener" aria-label="Open case study page 1 full size" style="flex:0 0 100%;min-width:0;display:block">
+                <img src="assets/img/community-research-ethics/page-1.png" alt="Community Research Ethics Case Study — page 1 of 2" width="1020" height="1320" style="display:block;width:100%;height:auto">
+              </a>
+              <a href="assets/img/community-research-ethics/page-2.png" target="_blank" rel="noopener" aria-label="Open case study page 2 full size" style="flex:0 0 100%;min-width:0;display:block">
+                <img src="assets/img/community-research-ethics/page-2.png" alt="Community Research Ethics Case Study — page 2 of 2" width="1020" height="1320" style="display:block;width:100%;height:auto">
+              </a>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px">
+            <button aria-label="Previous case study page" sc-camel-on-click="{{ casePrev }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;font-size:18px;cursor:pointer" style-hover="background:#e6f2ee">←</button>
+            <span aria-live="polite" style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">{{ caseCounter }}</span>
+            <button aria-label="Next case study page" sc-camel-on-click="{{ caseNext }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;font-size:18px;cursor:pointer" style-hover="background:#e6f2ee">→</button>
+          </div>
+          <button sc-camel-on-click="{{ togglecaseExpanded }}" aria-expanded="{{ caseExpanded }}" style="align-self:center;padding:10px 18px;background:#ffffff;border:1px solid #c3dbd5;border-radius:999px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#2f5f57;cursor:pointer" style-hover="background:#e6f2ee">{{ caseExpandLabel }}</button>
+          <figcaption style="text-align:center;font-size:13px;line-height:1.5;color:#6b7d78">Community research ethics case study · October 6, 2026 · Select a page to view it full size.</figcaption>
+        </figure>
+      </article>
+    </section>
+    <section style="max-width:1300px;margin:0 auto;padding:96px 40px 110px">
+      <a href="#" sc-camel-on-click="{{ goResearch }}" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:38px 40px;background:#2f5f57;border-radius:22px;text-decoration:none;transition:transform 0.25s,background 0.25s" style-hover="background:#3a7268;transform:translateY(-3px)">
+        <span style="display:flex;flex-direction:column;gap:8px;min-width:0;flex:1">
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a9d4c6">Next · 05</span>
+          <span style="font-family:'Instrument Serif',serif;font-size:38px;line-height:1.1;color:#ffffff">Designing, Interpreting, and Analyzing Medical Science Research</span>
+        </span>
+        <span style="font-family:'Space Mono',monospace;font-size:22px;color:#a9d4c6">→</span>
+      </a>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isResearch }}">
+  <main data-screen-label="Designing, Interpreting, and Analyzing Medical Science Research" style="animation:vjs-page 0.45s ease-out both">
+    <section style="background:#e2eff6">
+      <div style="max-width:1300px;margin:0 auto;padding:72px 40px 68px;display:flex;flex-direction:column;gap:24px">
+        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#2c6b86">05 · MSC OCTOBER 2026</span>
+        <h1 style="margin:0;font-family:'Instrument Serif',serif;font-size:clamp(40px,6vw,80px);font-weight:400;line-height:1.02;letter-spacing:-0.03em;color:#1b302c;max-width:24ch;text-wrap:balance">Designing, Interpreting, and Analyzing Medical Science Research</h1>
+        <p style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;line-height:1.4;color:#2f5f57">Learning to look beyond a study’s findings and question how the evidence was produced.</p>
+      </div>
+    </section>
+    <section aria-label="Medical Science Research course overview" style="max-width:1300px;margin:0 auto;padding:76px 40px 0">
+      <div class="vjs-research-overview" style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:64px;align-items:start">
+        <h2 style="margin:0;font-family:'Space Mono',monospace;font-size:11px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:#3f87a6">The course overview</h2>
+        <div style="display:flex;flex-direction:column;gap:24px;max-width:64ch;min-width:0">
+          <p style="margin:0;font-size:19px;line-height:1.68;color:#3a4b47;text-wrap:pretty">Before this course, I often focused on what a paper found without giving equal attention to how those findings were reached. Evaluating experimental treatments pushed me to look more closely at study design, participant selection, statistical analysis, and the difference between a significant result and evidence of causation.</p>
+          <p style="margin:0;font-size:19px;line-height:1.68;color:#3a4b47;text-wrap:pretty">Exploring model organisms and protein analysis methods showed me how biological knowledge, analytical techniques, and statistical reasoning work together to answer a research question. Discussions of reproducibility also reinforced the importance of transparency throughout that process. I became more confident identifying both the strengths and limitations of a study, making connections between papers, and bringing that understanding into our rotations.</p>
+          <div style="padding:28px 32px;background:#2f5f57;border-radius:16px;display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#a9d4c6">Where my thinking was challenged</span>
+            <p style="margin:0;font-size:17px;line-height:1.68;color:#e6f2ee;text-wrap:pretty">Learning mass spectrometry meant working through unfamiliar terminology and sources that did not always seem consistent. Organizing the information into clear sections helped me decide what mattered for a three-minute presentation. I did not need to become an expert overnight, but I did need enough understanding to explain the method accurately and recognize the limits of my knowledge.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#3f87a6">What I took forward</span>
+            <p style="margin:0;font-size:17px;line-height:1.68;color:#3a4b47;text-wrap:pretty">My next goal is to build confidence presenting unfamiliar concepts. Practising aloud and explaining my slides to friends and roommates will help me check whether the ideas flow clearly for someone without the same background.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="max-width:1300px;margin:0 auto;padding:64px 40px 0;display:flex;flex-direction:column;gap:28px">
+      <h2 style="margin:0 0 8px;font-family:'Instrument Serif',serif;font-size:44px;font-weight:400;color:#1b302c">Featured work</h2>
+      <article class="vjs-artifact-card vjs-research-fly" aria-label="Research artifact 1: Fruit Fly: Model Organism" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:32px;background:#ffffff;border:1px solid #d7e5e2;border-radius:22px">
+        <div class="vjs-research-title" style="grid-column:1 / -1;display:flex;flex-direction:column;gap:12px;padding-bottom:20px;border-bottom:1px solid #d7e5e2">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Model organisms · Group of four</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;line-height:1.1;color:#1b302c">Fruit Fly: Model Organism</h3>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+
+
+          <p style="margin:0;font-size:17px;line-height:1.68;color:#3a4b47">I worked in a group of four to develop a presentation and supporting handout on the fruit fly as a model organism. We connected its biology and research applications with an ALS case study, while considering its advantages, limitations, and ethical implications.</p>
+          <div style="padding:22px;background:#e6f2ee;border-radius:16px;display:flex;flex-direction:column;gap:10px">
+            <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Research focus</span>
+            <p style="margin:0;font-size:16px;line-height:1.65;color:#3a4b47">Choosing a model means considering what it can reveal and where translation becomes uncertain. Our project brought together genetic tools, disease research, and the limits of applying findings to humans.</p>
+          </div>
+        </div>
+        <figure aria-label="Fruit Fly: Model Organism carousel" style="margin:0;min-width:0;display:flex;flex-direction:column;gap:14px">
+          <div style="border:1px solid #d7e5e2;border-radius:16px;overflow:hidden;background:#ffffff">
+            <div style="display:flex;transition:transform 0.35s ease-out;transform:{{ flyResearchShift }}">
+              <a href="assets/img/9502-fruit-fly/slide-02.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 1 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-02.jpg" alt="Fruit Fly: Model Organism — slide 1 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-fruit-fly/slide-03.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 2 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-03.jpg" alt="Fruit Fly: Model Organism — slide 2 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-fruit-fly/slide-04.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 3 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-04.jpg" alt="Fruit Fly: Model Organism — slide 3 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-fruit-fly/slide-05.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 4 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-05.jpg" alt="Fruit Fly: Model Organism — slide 4 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-fruit-fly/slide-06.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 5 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-06.jpg" alt="Fruit Fly: Model Organism — slide 5 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-fruit-fly/slide-07.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 6 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-07.jpg" alt="Fruit Fly: Model Organism — slide 6 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-fruit-fly/slide-08.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 7 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-08.jpg" alt="Fruit Fly: Model Organism — slide 7 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-fruit-fly/slide-09.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 8 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-09.jpg" alt="Fruit Fly: Model Organism — slide 8 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-fruit-fly/slide-10.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 9 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-10.jpg" alt="Fruit Fly: Model Organism — slide 9 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-fruit-fly/slide-11.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 10 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-11.jpg" alt="Fruit Fly: Model Organism — slide 10 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-fruit-fly/slide-12.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 11 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-12.jpg" alt="Fruit Fly: Model Organism — slide 11 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-fruit-fly/slide-13.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 12 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-13.jpg" alt="Fruit Fly: Model Organism — slide 12 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-fruit-fly/slide-14.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 13 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-14.jpg" alt="Fruit Fly: Model Organism — slide 13 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-fruit-fly/slide-16.jpg" target="_blank" rel="noopener" aria-label="Open fly slide 14 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-fruit-fly/slide-16.jpg" alt="Fruit Fly: Model Organism — slide 14 of 14" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px">
+            <button aria-label="Previous fly research page" sc-camel-on-click="{{ flyResearchPrev }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;font-size:18px;cursor:pointer">←</button>
+            <span aria-live="polite" style="font-family:'Space Mono',monospace;font-size:10px;color:#3f87a6">{{ flyResearchCounter }}</span>
+            <button aria-label="Next fly research page" sc-camel-on-click="{{ flyResearchNext }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;font-size:18px;cursor:pointer">→</button>
+          </div>
+          <figcaption style="font-size:13px;line-height:1.5;color:#6b7d78;text-align:center">Select a slide to view it full size.</figcaption>
+
+        </figure>
+              <details style="grid-column:1 / -1;padding:18px 22px;background:#e6f2ee;border-radius:14px">
+          <summary style="cursor:pointer;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#2f5f57">Supporting handout</summary>
+          <img src="assets/img/9502-fruit-fly/handout.png" alt="Fruit fly group presentation supporting handout" style="display:block;width:100%;max-width:960px;height:auto;margin:20px auto 0">
+        </details>
+      </article>
+      <article class="vjs-artifact-card vjs-research-als" aria-label="Research artifact 2: ALS Stem Cell Study: Critical Analysis" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:32px;background:#ffffff;border:1px solid #d7e5e2;border-radius:22px">
+        <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Critical appraisal · Individual</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;line-height:1.1;color:#1b302c">ALS Stem Cell Study: Critical Analysis</h3>
+          <p style="margin:0;font-size:17px;line-height:1.68;color:#3a4b47">I evaluated a study of mesenchymal stem cell treatment for ALS, examining whether its design supported its conclusions. My analysis considered patient matching, selection bias, outcome measures, safety, and the evidence needed before claiming a treatment is effective.</p>
+          <div style="padding:22px;background:#e6f2ee;border-radius:16px;display:flex;flex-direction:column;gap:10px">
+            <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Research focus</span>
+            <p style="margin:0;font-size:16px;line-height:1.65;color:#3a4b47">Promising results still need a defensible explanation. I considered alternative reasons for the reported differences and proposed ways a future controlled study could strengthen the evidence.</p>
+          </div>
+        </div>
+        <figure aria-label="ALS Stem Cell Study: Critical Analysis carousel" style="margin:0;min-width:0;display:flex;flex-direction:column;gap:14px">
+          <div style="border:1px solid #d7e5e2;border-radius:16px;overflow:hidden;background:#ffffff">
+            <div style="display:flex;transition:transform 0.35s ease-out;transform:{{ alsResearchShift }}">
+              <a href="assets/img/9502-als-critique/page-2.jpg" target="_blank" rel="noopener" aria-label="Open als page 1 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-als-critique/page-2.jpg" alt="ALS Stem Cell Study: Critical Analysis — page 1 of 7" width="1237" height="1600" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-als-critique/page-3.jpg" target="_blank" rel="noopener" aria-label="Open als page 2 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-als-critique/page-3.jpg" alt="ALS Stem Cell Study: Critical Analysis — page 2 of 7" width="1237" height="1600" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-als-critique/page-4.jpg" target="_blank" rel="noopener" aria-label="Open als page 3 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-als-critique/page-4.jpg" alt="ALS Stem Cell Study: Critical Analysis — page 3 of 7" width="1237" height="1600" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-als-critique/page-5.jpg" target="_blank" rel="noopener" aria-label="Open als page 4 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-als-critique/page-5.jpg" alt="ALS Stem Cell Study: Critical Analysis — page 4 of 7" width="1237" height="1600" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-als-critique/page-6.jpg" target="_blank" rel="noopener" aria-label="Open als page 5 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-als-critique/page-6.jpg" alt="ALS Stem Cell Study: Critical Analysis — page 5 of 7" width="1237" height="1600" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-als-critique/page-7.jpg" target="_blank" rel="noopener" aria-label="Open als page 6 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-als-critique/page-7.jpg" alt="ALS Stem Cell Study: Critical Analysis — page 6 of 7" width="1237" height="1600" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-als-critique/page-8.jpg" target="_blank" rel="noopener" aria-label="Open als page 7 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-als-critique/page-8.jpg" alt="ALS Stem Cell Study: Critical Analysis — page 7 of 7" width="1237" height="1600" style="display:block;width:100%;height:auto"></a>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px">
+            <button aria-label="Previous als research page" sc-camel-on-click="{{ alsResearchPrev }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;font-size:18px;cursor:pointer">←</button>
+            <span aria-live="polite" style="font-family:'Space Mono',monospace;font-size:10px;color:#3f87a6">{{ alsResearchCounter }}</span>
+            <button aria-label="Next als research page" sc-camel-on-click="{{ alsResearchNext }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;font-size:18px;cursor:pointer">→</button>
+          </div>
+          <figcaption style="font-size:13px;line-height:1.5;color:#6b7d78;text-align:center">Select a page to view it full size.</figcaption>
+
+        </figure>
+      </article>
+      <article class="vjs-artifact-card vjs-research-ms" aria-label="Research artifact 3: Mass Spectrometry: Protein Analysis" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:32px;background:#ffffff;border:1px solid #d7e5e2;border-radius:22px">
+        <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Research methods · Individual</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;line-height:1.1;color:#1b302c">Mass Spectrometry: Protein Analysis</h3>
+          <p style="margin:0;font-size:17px;line-height:1.68;color:#3a4b47">I recorded a presentation with video of myself embedded in the slides to explain mass spectrometry as a protein analysis method. I covered its principles, targeted and untargeted approaches, and the controls and validation needed to interpret results.</p>
+
+        </div>
+        <figure aria-label="Mass Spectrometry: Protein Analysis carousel" style="margin:0;min-width:0;display:flex;flex-direction:column;gap:14px">
+          <div style="border:1px solid #d7e5e2;border-radius:16px;overflow:hidden;background:#ffffff">
+            <div style="display:flex;transition:transform 0.35s ease-out;transform:{{ msResearchShift }}">
+              <a href="assets/img/9502-mass-spectrometry/slide-02.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 1 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-02.jpg" alt="Mass Spectrometry: Protein Analysis — slide 1 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-03.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 2 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-03.jpg" alt="Mass Spectrometry: Protein Analysis — slide 2 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-04.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 3 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-04.jpg" alt="Mass Spectrometry: Protein Analysis — slide 3 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-05.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 4 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-05.jpg" alt="Mass Spectrometry: Protein Analysis — slide 4 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-06.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 5 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-06.jpg" alt="Mass Spectrometry: Protein Analysis — slide 5 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-07.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 6 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-07.jpg" alt="Mass Spectrometry: Protein Analysis — slide 6 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-08.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 7 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-08.jpg" alt="Mass Spectrometry: Protein Analysis — slide 7 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-09.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 8 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-09.jpg" alt="Mass Spectrometry: Protein Analysis — slide 8 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-10.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 9 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-10.jpg" alt="Mass Spectrometry: Protein Analysis — slide 9 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-11.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 10 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-11.jpg" alt="Mass Spectrometry: Protein Analysis — slide 10 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-12.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 11 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-12.jpg" alt="Mass Spectrometry: Protein Analysis — slide 11 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-13.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 12 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-13.jpg" alt="Mass Spectrometry: Protein Analysis — slide 12 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-14.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 13 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-14.jpg" alt="Mass Spectrometry: Protein Analysis — slide 13 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-15.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 14 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-15.jpg" alt="Mass Spectrometry: Protein Analysis — slide 14 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-16.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 15 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-16.jpg" alt="Mass Spectrometry: Protein Analysis — slide 15 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-17.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 16 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-17.jpg" alt="Mass Spectrometry: Protein Analysis — slide 16 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-18.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 17 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-18.jpg" alt="Mass Spectrometry: Protein Analysis — slide 17 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-19.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 18 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-19.jpg" alt="Mass Spectrometry: Protein Analysis — slide 18 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-20.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 19 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-20.jpg" alt="Mass Spectrometry: Protein Analysis — slide 19 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-21.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 20 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-21.jpg" alt="Mass Spectrometry: Protein Analysis — slide 20 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+              <a href="assets/img/9502-mass-spectrometry/slide-22.jpg" target="_blank" rel="noopener" aria-label="Open ms slide 21 full size" style="flex:0 0 100%;min-width:0;display:block"><img src="assets/img/9502-mass-spectrometry/slide-22.jpg" alt="Mass Spectrometry: Protein Analysis — slide 21 of 21" width="1400" height="1050" style="display:block;width:100%;height:auto"></a>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px">
+            <button aria-label="Previous ms research page" sc-camel-on-click="{{ msResearchPrev }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;font-size:18px;cursor:pointer">←</button>
+            <span aria-live="polite" style="font-family:'Space Mono',monospace;font-size:10px;color:#3f87a6">{{ msResearchCounter }}</span>
+            <button aria-label="Next ms research page" sc-camel-on-click="{{ msResearchNext }}" style="width:44px;height:44px;border:1px solid #c3dbd5;border-radius:50%;background:#ffffff;color:#2f5f57;font-size:18px;cursor:pointer">→</button>
+          </div>
+          <figcaption style="font-size:13px;line-height:1.5;color:#6b7d78;text-align:center">Select a slide to view it full size.</figcaption>
+
+        </figure>
+              <div style="grid-column:1 / -1;padding:22px;background:#e6f2ee;border-radius:16px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Research focus</span>
+          <p style="margin:0;font-size:16px;line-height:1.65;color:#3a4b47">Mass spectrometry was new to me, and understanding its different approaches meant considering which suited the research question and the type of analysis needed. Recording myself within the presentation brought a different challenge from speaking to a class: I needed to explain an unfamiliar method clearly without the immediate feedback of a live audience.</p>
+        </div>
+      </article>
+    </section>
+    <section style="max-width:1300px;margin:0 auto;padding:96px 40px 110px">
+      <a href="#" sc-camel-on-click="{{ goDataScience }}" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:38px 40px;background:#2f5f57;border-radius:22px;text-decoration:none;transition:transform 0.25s,background 0.25s" style-hover="background:#3a7268;transform:translateY(-3px)">
+        <span style="display:flex;flex-direction:column;gap:8px;min-width:0;flex:1">
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a9d4c6">Next · 06</span>
+          <span style="font-family:'Instrument Serif',serif;font-size:38px;line-height:1.1;color:#ffffff">Data Science</span>
+        </span>
+        <span style="font-family:'Space Mono',monospace;font-size:22px;color:#a9d4c6">→</span>
+      </a>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isDataScience }}">
+  <main data-screen-label="Data Science" style="animation:vjs-page 0.45s ease-out both">
+    <section style="background:#e2eff6">
+      <div style="max-width:1300px;margin:0 auto;padding:72px 40px 68px;display:flex;flex-direction:column;gap:24px">
+        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#2c6b86">06 · MSc NOVEMBER 2026</span>
+        <h1 style="margin:0;font-family:'Instrument Serif',serif;font-size:clamp(40px,6vw,80px);font-weight:400;line-height:1.02;letter-spacing:-0.03em;color:#1b302c;max-width:24ch;text-wrap:balance">Data Science</h1>
+        <p style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;line-height:1.4;color:#2f5f57">Overview and reflections coming soon.</p>
+      </div>
+    </section>
+    <section aria-label="Data Science course overview" style="max-width:1300px;margin:0 auto;padding:76px 40px 0">
+      <div class="vjs-research-overview" style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:64px;align-items:start">
+        <h2 style="margin:0;font-family:'Space Mono',monospace;font-size:11px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:#3f87a6">The course overview</h2>
+        <p style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;line-height:1.4;color:#6b7d78">Coming soon.</p>
+      </div>
+    </section>
+
+    <section style="max-width:1300px;margin:0 auto;padding:64px 40px 0;display:flex;flex-direction:column;gap:28px">
+      <h2 style="margin:0 0 8px;font-family:'Instrument Serif',serif;font-size:44px;font-weight:400;color:#1b302c">Featured work</h2>
+      <article class="vjs-artifact-card vjs-data-prep" aria-label="Oral competency preparation" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;padding:32px;background:#ffffff;border:1px solid #d7e5e2;border-top:3px solid #2f5f57;border-radius:22px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">R coding practice</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:clamp(32px,3.5vw,46px);font-weight:400;line-height:1.06;color:#1b302c">Preparing for the Oral Competency Test</h3>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:#3a4b47">Our first assessment was an oral test with three questions on what we had learned so far. To prepare, I completed 21 coding practice questions generated with ChatGPT, specifying the R syntax and packages we had covered in RStudio.</p>
+          <div style="padding:24px;background:#e6f2ee;border-radius:16px;display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">What it taught me</span>
+            <p style="margin:0;font-size:16px;line-height:1.65;color:#3a4b47">AI was a useful study partner when I gave it clear boundaries. Explaining what we had learned helped keep the questions relevant, so I could practise writing code myself using the tools I was expected to know.</p>
+          </div>
+        </div>
+        <figure style="margin:0;min-width:0;display:flex;flex-direction:column;gap:14px">
+          <div style="padding:12px;background:#080808;border-radius:18px;overflow:hidden">
+            <img src="assets/img/data-science/oral-competency-r-practice.png" alt="Question 21 from my ChatGPT-generated R practice: using a for loop and if/else to label numbers Big or Small, with my code entered beneath the prompt." width="900" height="670" style="display:block;width:100%;height:auto;border-radius:8px">
+          </div>
+          <figcaption style="font-size:13px;line-height:1.5;color:#6b7d78">Question 21 of my practice set: combining a for loop with an if/else statement. November 25, 2026.</figcaption>
+        </figure>
+      </article>
+      <article aria-label="How Prior Probability Changes Test Interpretation" style="padding:clamp(24px,4vw,40px);background:#e2eff6;border-radius:24px;display:flex;flex-direction:column;gap:26px">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:76ch">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Critical appraisal &amp; probability</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:clamp(34px,4vw,52px);font-weight:400;line-height:1.05;color:#1b302c">How Prior Probability Changes Test Interpretation</h3>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:#3a4b47">The same test result can carry different meaning depending on the population being tested. I used R and Bayes’ theorem to explore this across four scenarios, keeping the test’s sensitivity and specificity constant while changing the prior probability of infection.</p>
+        </div>
+        <figure aria-label="Original probability trees" style="margin:0;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Choose a probability tree">
+            <sc-for list="{{ probabilityTreeOptions }}" as="tree">
+              <button sc-camel-on-click="{{ tree.select }}" aria-pressed="{{ tree.active }}" style="padding:10px 14px;border:1px solid #c3dbd5;border-radius:999px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.05em;cursor:pointer;background:{{ tree.background }};color:{{ tree.color }}">{{ tree.label }}</button>
+            </sc-for>
+          </div>
+          <span aria-live="polite" style="font-size:16px;line-height:1.5;color:#1b302c">{{ probabilityTreeDescription }}</span>
+          <iframe title="Original probability tree from my submitted R Markdown work" src="{{ probabilityTreeSource }}" sandbox="allow-scripts" style="display:block;width:100%;height:440px;border:1px solid #d7e5e2;border-radius:16px;background:#ffffff"></iframe>
+          <figcaption style="font-size:13px;line-height:1.6;color:#6b7d78">My original probability trees, created in R using DiagrammeR. Each models 1,000,000 people with an assumed test sensitivity of 50% and specificity of 99.5%. Population prevalence is 1% or 10%; the exercise sets the prior probability for symptomatic people at five times that rate (5% or 50%). PPV is the probability of infection after a positive result; NPV is the probability of no infection after a negative result.</figcaption>
+        </figure>
+        <div style="padding:24px 28px;background:#ffffff;border-left:3px solid #3f87a6;border-radius:0 16px 16px 0;display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">What it taught me</span>
+          <p style="margin:0;font-size:16px;line-height:1.65;color:#3a4b47">My takeaway was to question the assumptions behind a result before accepting its conclusion. Even with the same test, changing the prior probability substantially changed what a positive or negative result meant. Comparing an original study with its replication reinforced a related lesson: differences in populations, methods, and detection limits matter when interpreting why findings change.</p>
+        </div>
+      </article>
+      <article class="vjs-artifact-card" aria-label="Artifact 3" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:32px;background:#ffffff;border:1px solid #d7e5e2;border-radius:22px">
+        <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#3f87a6">Artifact 03</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;line-height:1.1;color:#1b302c">Artifact title coming soon</h3>
+          <p style="margin:0;font-size:17px;line-height:1.68;color:#6b7d78">A space for a photo, presentation, or piece of work from this course.</p>
+          <div style="padding:22px;background:#e6f2ee;border-radius:16px;display:flex;flex-direction:column;gap:10px">
+            <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-size:10px;color:#3f87a6">Reflection</span>
+            <p style="margin:0;font-size:16px;line-height:1.65;color:#6b7d78">Context, my contribution, and what I learned — coming soon.</p>
+          </div>
+        </div>
+        <figure style="margin:0;min-width:0;display:flex;flex-direction:column;gap:12px">
+          <div style="height:300px;border-radius:16px;overflow:hidden;background:#e2eff6">
+            <image-slot id="v2-dataScience-artifact-3" shape="rect" radius="0" placeholder="ARTIFACT 03 — photo, presentation slide, or document preview" style="display:block;width:100%;height:100%"></image-slot>
+          </div>
+          <figcaption style="font-size:13px;line-height:1.5;color:#6b7d78">Artifact caption and presentation or document link coming soon.</figcaption>
+        </figure>
+      </article>
+    </section>
+    <section style="max-width:1300px;margin:0 auto;padding:96px 40px 110px">
+      <a href="#" sc-camel-on-click="{{ goCommunity }}" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:38px 40px;background:#2f5f57;border-radius:22px;text-decoration:none;transition:transform 0.25s,background 0.25s" style-hover="background:#3a7268;transform:translateY(-3px)">
+        <span style="display:flex;flex-direction:column;gap:8px;min-width:0;flex:1">
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a9d4c6">Next · 07</span>
           <span style="font-family:'Instrument Serif',serif;font-size:38px;line-height:1.1;color:#ffffff">Community Rotation</span>
+        </span>
+        <span style="font-family:'Space Mono',monospace;font-size:22px;color:#a9d4c6">→</span>
+      </a>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isBasicScience }}">
+  <main data-screen-label="Basic Science" style="animation:vjs-page 0.45s ease-out both">
+    <section style="background:#e2eff6">
+      <div style="max-width:1300px;margin:0 auto;padding:72px 40px 68px;display:flex;flex-direction:column;gap:24px">
+        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">09 · Applied project</span>
+        <h1 style="margin:0;font-family:'Instrument Serif',serif;font-size:clamp(40px,6vw,80px);font-weight:400;line-height:1.02;letter-spacing:-0.03em;color:#1b302c">Basic Science</h1>
+        <p style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;line-height:1.4;color:#2f5f57;max-width:48ch">Looking for earlier signs of cisplatin-induced kidney injury.</p>
+      </div>
+    </section>
+    <section style="max-width:1300px;margin:0 auto;padding:64px 40px 0">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px;align-items:center">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">Project overview</span>
+          <h2 style="margin:0;font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;line-height:1.15;color:#1b302c">From the research question to the laboratory</h2>
+          <p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;text-wrap:pretty">Our project asked whether changes in metabolites could help identify kidney injury earlier during cisplatin treatment. Cisplatin is used to treat cancer, but its effects on the kidney create a need to understand who may develop injury and how it could be detected sooner.</p>
+          <p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;text-wrap:pretty">Working in a team of three with Dr. Bradley Urquhart’s lab, we searched the literature, organized candidate metabolites, and prepared information for a targeted liquid chromatography–mass spectrometry (LC-MS) study. The work connected published findings with the practical decisions needed before a metabolite can be tested.</p>
+        </div>
+        <figure style="margin:0;min-width:0">
+          <img src="assets/img/basic-science/slide-08.webp" alt="Slide 8: Our overview of cisplatin-induced nephrotoxicity, oxidative stress, and inflammatory pathways" style="display:block;width:100%;height:auto;border:1px solid #d7e5e2;border-radius:18px">
+          <figcaption style="margin-top:12px;font-size:13px;line-height:1.5;color:#6b7d78">The background to our research question · Slide 8</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section style="max-width:1300px;margin:0 auto;padding:72px 40px 0;display:flex;flex-direction:column;gap:34px">
+      <h2 style="margin:0;font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;line-height:1.15;color:#1b302c;font-size:44px">Deliverables</h2>
+      <article style="padding:32px;background:#fff;border:1px solid #d7e5e2;border-radius:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;align-items:center">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">01 · Literature search</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;line-height:1.15;color:#1b302c">Finding candidates for earlier detection</h3>
+          <p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;text-wrap:pretty">We searched for metabolomics studies of cisplatin-induced acute kidney injury, focusing on potential early biomarkers and excluding studies limited to kidney tissue. Our selection diagram records how the search narrowed to 12 included studies.</p>
+          <div style="padding:22px;background:#e6f2ee;border-radius:16px;display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">What it taught me</span>
+            <p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;text-wrap:pretty;font-size:17px">Finding a reported change in a metabolite was only the beginning. We also had to consider where it was measured and whether the evidence could inform the samples and questions in our own study.</p>
+          </div>
+        </div>
+        <figure style="margin:0;min-width:0">
+          <img loading="lazy" src="assets/img/basic-science/literature-selection.webp" alt="Study selection: 249 records identified, 174 screened, 46 full texts assessed, and 12 studies included" style="display:block;width:100%;height:auto;border-radius:12px">
+          <figcaption style="margin-top:12px;font-size:13px;color:#6b7d78">Our study selection process · From slide 19</figcaption>
+        </figure>
+      </article>
+      <article style="padding:36px;background:#e2eff6;border-radius:22px;display:flex;flex-direction:column;gap:24px">
+        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">02 · Metabolite identification</span>
+        <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;line-height:1.15;color:#1b302c">Turning a long list into a focused set of metabolites</h3>
+        <p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;text-wrap:pretty;max-width:80ch">We organized metabolites by name, sample type, reported increase or decrease in kidney injury, metabolic pathway, molecular weight, and availability in the GIGA assay. This made it easier to compare the literature and identify candidates for further investigation.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px">
+          <div style="padding:24px;background:#fff;border-radius:16px"><strong style="font-family:'Instrument Serif',serif;font-size:52px;font-weight:400;color:#2f5f57">265</strong><p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;text-wrap:pretty;font-size:16px">metabolites found in the literature</p></div>
+          <div style="padding:24px;background:#fff;border-radius:16px"><strong style="font-family:'Instrument Serif',serif;font-size:52px;font-weight:400;color:#2f5f57">40</strong><p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;text-wrap:pretty;font-size:16px">investigated further for mass spectrometry</p></div>
+          <div style="padding:24px;background:#2f5f57;border-radius:16px"><strong style="font-family:'Instrument Serif',serif;font-size:52px;font-weight:400;color:#fff">12</strong><p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;text-wrap:pretty;font-size:16px;color:#fff">being tested at the time of our presentation</p></div>
+        </div>
+        <p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;text-wrap:pretty"><strong>What I took forward:</strong> A useful candidate list needs context. Sample type, direction of change, and assay coverage all matter when moving from a finding in a paper to a testable research plan.</p>
+        <details style="padding:22px;background:#fff;border-radius:16px">
+          <summary style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6;cursor:pointer;color:#2f5f57">Expand metabolite list</summary>
+          <figure style="margin:20px 0 0;overflow-x:auto"><img loading="lazy" src="assets/img/basic-science/metabolite-list.webp" alt="Excerpt from our working metabolite spreadsheet showing sample types, pathways, and assay coverage" style="display:block;width:100%;min-width:1200px;height:auto"><figcaption style="margin-top:12px;font-size:13px;color:#6b7d78">Working spreadsheet excerpt from slide 22 · Scroll horizontally to read all columns.</figcaption></figure>
+        </details>
+      </article>
+      <article style="padding:36px;background:#fff;border-top:3px solid #2f5f57;display:flex;flex-direction:column;gap:24px">
+        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">03 · Preparing for mass spectrometry</span>
+        <h3 style="margin:0;font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;line-height:1.15;color:#1b302c">Making the candidate list ready for testing</h3>
+        <p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;text-wrap:pretty;max-width:80ch">For the 40 selected metabolites, we compiled ordering information and searched for reference concentrations. This meant checking compound names and forms, distinguishing calibration and isotope-labelled standards, and recording the sample types and populations behind reported ranges.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px">
+          <div style="display:flex;flex-direction:column;gap:16px;padding:26px;background:#e6f2ee;border-radius:16px">
+            <h4 style="margin:0;font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;line-height:1.15;color:#1b302c;font-size:28px">Finding the right compound</h4>
+            <p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;text-wrap:pretty;font-size:17px">Synonyms, stereoisomers, and related compounds complicated the ordering search. Some information was unavailable, and some products required manufacturing after an order was placed. Matching a name to the correct chemical form took careful checking.</p>
+            <details><summary style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6;cursor:pointer;color:#2f5f57">Expand ordering sheet</summary><figure style="margin:18px 0 0;overflow-x:auto"><img loading="lazy" src="assets/img/basic-science/ordering-sheet.webp" alt="Working ordering sheet with calibration and isotope-labelled standards, names, quantities, and recorded prices" style="display:block;width:100%;min-width:1000px;height:auto"><figcaption style="font-size:13px;color:#6b7d78;margin-top:12px">Excerpt from slide 26 · Recorded project information · Scroll to read all columns.</figcaption></figure></details>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px;padding:26px;background:#e2eff6;border-radius:16px">
+            <h4 style="margin:0;font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;line-height:1.15;color:#1b302c;font-size:28px">Putting concentrations in context</h4>
+            <p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;text-wrap:pretty;font-size:17px">Reference concentrations varied or were difficult to find. Returning to the literature helped us check the population, sample type, and units behind each value. A reported range is only useful when we understand the conditions it represents.</p>
+            <details><summary style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6;cursor:pointer;color:#2f5f57">Expand reference range sheet</summary><figure style="margin:18px 0 0;overflow-x:auto"><img loading="lazy" src="assets/img/basic-science/reference-ranges.webp" alt="Working reference concentration sheet recording sample types, ranges, population notes, and gaps" style="display:block;width:100%;min-width:1000px;height:auto"><figcaption style="font-size:13px;color:#6b7d78;margin-top:12px">Excerpt from slide 27 · Working research notes · Scroll to read all columns.</figcaption></figure></details>
+          </div>
+        </div>
+        <div style="padding:26px;background:#2f5f57;border-radius:16px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6;color:#a9d4c6">What it taught me</span>
+          <p style="margin:0;font-size:18px;line-height:1.7;color:#3a4b47;text-wrap:pretty;color:#fff">Preparing for an experiment involves decisions long before a sample reaches the instrument. The reliability of the work depends on checking identities, units, availability, and the limits of the information we can find.</p>
+        </div>
+      </article>
+    </section>
+    <section aria-label="Full Basic Science presentation" style="max-width:1300px;margin:0 auto;padding:72px 40px 0;display:flex;flex-direction:column;gap:22px">
+      <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">The full presentation</span>
+      <h2 style="margin:0;font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;line-height:1.15;color:#1b302c">Follow the project from background to laboratory</h2>
+      <figure style="margin:0;min-width:0;display:flex;flex-direction:column;gap:16px">
+        <img src="{{ basicScienceSlideSrc }}" alt="{{ basicScienceSlideAlt }}" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid #d7e5e2;border-radius:18px">
+        <div style="display:flex;align-items:center;justify-content:center;gap:22px">
+          <button aria-label="Previous Basic Science slide" sc-camel-on-click="{{ basicSciencePrev }}" style="border:1px solid #a9c9c6;border-radius:50%;width:48px;height:48px;background:#fff;color:#2f5f57;font-size:24px;cursor:pointer">←</button>
+          <figcaption aria-live="polite" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">{{ basicScienceCounter }}</figcaption>
+          <button aria-label="Next Basic Science slide" sc-camel-on-click="{{ basicScienceNext }}" style="border:1px solid #a9c9c6;border-radius:50%;width:48px;height:48px;background:#fff;color:#2f5f57;font-size:24px;cursor:pointer">→</button>
+        </div>
+      </figure>
+      <div aria-label="Choose a presentation slide" style="display:flex;gap:10px;overflow-x:auto;padding:6px 0 14px;scroll-snap-type:x proximity">
+        <sc-for list="{{ basicScienceSlides }}" as="slide" hint-placeholder-count="4">
+          <button aria-label="{{ slide.label }}" sc-camel-on-click="{{ slide.pick }}" style="flex:0 0 120px;padding:5px;background:#fff;border:2px solid {{ slide.border }};border-radius:9px;cursor:pointer;scroll-snap-align:start">
+            <img loading="lazy" src="{{ slide.src }}" alt="" style="display:block;width:100%;height:auto;aspect-ratio:16/9">
+            <span style="font-family:'Space Mono',monospace;font-size:10px;color:#2f5f57">{{ slide.number }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+    <section style="max-width:1300px;margin:0 auto;padding:96px 40px 110px">
+      <a href="#" sc-camel-on-click="{{ goSeminar }}" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:38px 40px;background:#2f5f57;border-radius:22px;text-decoration:none;transition:transform 0.25s,background 0.25s" style-hover="background:#3a7268;transform:translateY(-3px)">
+        <span style="display:flex;flex-direction:column;gap:8px;min-width:0;flex:1">
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a9d4c6">Next · 10</span>
+          <span style="font-family:'Instrument Serif',serif;font-size:38px;line-height:1.1;color:#ffffff">Seminar Series</span>
         </span>
         <span style="font-family:'Space Mono',monospace;font-size:22px;color:#a9d4c6">→</span>
       </a>
@@ -1167,17 +1888,17 @@
   <main data-screen-label="Seminar Series" style="animation:vjs-page 0.45s ease-out both">
     <section style="background:#e2eff6">
       <div style="max-width:1300px;margin:0 auto;padding:72px 40px 68px;display:flex;flex-direction:column;gap:24px">
-        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#2c6b86">06 · Fridays, June to August 2026</span>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#2c6b86">10 · Fridays, June to August 2026</span>
         <h1 style="margin:0;font-family:'Instrument Serif',serif;font-size:92px;font-weight:400;line-height:0.96;letter-spacing:-0.03em;color:#1b302c;max-width:14ch;text-wrap:balance">Seminar Series</h1>
         <p style="margin: 0; font-family: 'Instrument Serif',serif; font-style: italic; font-size: 26px; line-height: 1.4; color: #2f5f57; max-width: 34ch; width: 471px; height: 67px">Every week, a different speaker, a different room.</p>
       </div>
     </section>
 
     <section style="max-width:1300px;margin:0 auto;padding:76px 40px 0">
-      <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#3f87a6">Three of the rooms — tap to open</span>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:22px;align-items:start">
-        <sc-for list="{{ seminars }}" as="t" hint-placeholder-count="3">
-          <button sc-camel-on-click="{{ t.toggle }}" style="text-align:left;padding:30px;border:1px solid #d7e5e2;border-radius:20px;cursor:pointer;display:flex;flex-direction:column;gap:14px;transition:transform 0.22s,box-shadow 0.22s;background:{{ t.bg }}" style-hover="transform:translateY(-4px);box-shadow:0 20px 40px -26px rgba(27,48,44,0.4)">
+      <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#3f87a6">Featured seminars — tap to open</span>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;padding-top:22px;align-items:start">
+        <sc-for list="{{ seminars }}" as="t" hint-placeholder-count="8">
+          <button sc-camel-on-click="{{ t.toggle }}" style="text-align:left;padding:30px;border:1px solid #d7e5e2;border-radius:20px;cursor:pointer;display:flex;flex-direction:column;gap:14px;transition:transform 0.22s,box-shadow 0.22s;background:{{ t.bg }};grid-column:{{ t.column }}" style-hover="transform:translateY(-4px);box-shadow:0 20px 40px -26px rgba(27,48,44,0.4)">
             <span style="display:flex;align-items:center;justify-content:space-between;gap:10px">
               <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#3f87a6">{{ t.tag }}</span>
               <span style="font-family:'Space Mono',monospace;font-size:14px;color:#3f87a6">{{ t.sign }}</span>
@@ -1185,6 +1906,18 @@
             <span style="font-family:'Instrument Serif',serif;font-size:26px;line-height:1.26;color:#1b302c">{{ t.title }}</span>
             <sc-if value="{{ t.open }}">
               <span style="font-size:16px;line-height:1.65;color:#3a4b47;animation:vjs-fade 0.3s ease-out both">{{ t.body }}</span>
+              <sc-if value="{{ t.hasImage }}">
+                <img loading="lazy" src="{{ t.image }}" alt="{{ t.imageAlt }}" style="display:block;width:100%;max-width:620px;height:auto;border-radius:14px;margin:8px 0">
+              </sc-if>
+              <sc-for list="{{ t.discussion }}" as="reflection" hint-placeholder-count="2">
+                <span style="display:flex;flex-direction:column;gap:9px;padding:20px 22px;background:#ffffff;border-radius:14px;width:100%;box-sizing:border-box">
+                  <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#3f87a6">{{ reflection.question }}</span>
+                  <span style="font-size:17px;line-height:1.65;color:#3a4b47;text-wrap:pretty;max-width:85ch">{{ reflection.answer }}</span>
+                </span>
+              </sc-for>
+              <sc-if value="{{ t.hasSource }}">
+                <span style="font-size:13px;line-height:1.6;color:#6b7d78;overflow-wrap:anywhere">{{ t.source }}</span>
+              </sc-if>
             </sc-if>
           </button>
         </sc-for>
@@ -1210,7 +1943,7 @@
     <section style="max-width:1300px;margin:0 auto;padding:96px 40px 110px">
       <a href="#" sc-camel-on-click="{{ goLab }}" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:38px 40px;background:#2f5f57;border-radius:22px;text-decoration:none;transition:transform 0.25s,background 0.25s" style-hover="background:#3a7268;transform:translateY(-3px)">
         <span style="display:flex;flex-direction:column;gap:8px">
-          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a9d4c6">Next · 07</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a9d4c6">Next · 11</span>
           <span style="font-family:'Instrument Serif',serif;font-size:38px;line-height:1.1;color:#ffffff">Laboratory Skills</span>
         </span>
         <span style="font-family:'Space Mono',monospace;font-size:22px;color:#a9d4c6">→</span>
@@ -1224,7 +1957,7 @@
     <section style="background:#e6f2ee">
       <div style="max-width:1300px;margin:0 auto;padding:72px 40px 0;display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:end">
         <div style="display:flex;flex-direction:column;gap:24px;padding-bottom:72px">
-          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#3f87a6">07 · Lab bootcamp · June to August 2026</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#3f87a6">11 · Lab bootcamp · June to August 2026</span>
           <h1 style="margin:0;font-family:'Instrument Serif',serif;font-size:86px;font-weight:400;line-height:0.96;letter-spacing:-0.03em;color:#1b302c;max-width:14ch;text-wrap:balance">Nine sessions at the bench</h1>
           <p style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:25px;line-height:1.4;color:#2f5f57;max-width:34ch">Cell culturing to probing for proteins — and everything that went on in between.</p>
         </div>
@@ -1351,7 +2084,7 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script="" data-props="{&quot;startPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;community&quot;,&quot;capstone&quot;,&quot;comms&quot;,&quot;integrity&quot;,&quot;policy&quot;,&quot;seminar&quot;,&quot;lab&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Behaviour&quot;},&quot;showTestimonial&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;startPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;community&quot;,&quot;capstone&quot;,&quot;comms&quot;,&quot;integrity&quot;,&quot;policy&quot;,&quot;ethics&quot;,&quot;research&quot;,&quot;dataScience&quot;,&quot;basicScience&quot;,&quot;seminar&quot;,&quot;lab&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Behaviour&quot;},&quot;showTestimonial&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
 const SESSIONS = [
   { num: '01', name: 'Cell culture & RNA isolation',
     what: 'Growing and maintaining a healthy cell line, then extracting intact RNA from it under conditions that keep it from degrading.',
@@ -1382,12 +2115,12 @@ const SESSIONS = [
 const STEPS = [
   { num: '01', name: 'Define the wicked problem', status: 'Complete',
     detail: 'We named the population and the gap: survivors assigned female at birth living with chemotherapy-induced premature menopause, whose long-term physical and psychosocial needs get generalized by survivorship programs.' },
-  { num: '02', name: 'Literature review', status: 'In progress',
-    detail: 'Preliminary writing stages. Mapping what is documented about premature menopause after chemotherapy, and where published evidence stops short of describing care.' },
-  { num: '03', name: 'Environmental scan', status: 'In progress',
-    detail: 'Much of what survivors are actually offered lives in program documents, clinic handouts and organizational materials rather than trials — so the scan carries as much weight as the review.' },
-  { num: '04', name: 'Interdisciplinary lens & deliverable', status: 'Next',
-    detail: 'Narrowing to the lens the three of us will argue from, and the redesign proposal it supports. This section grows as the project does.' }
+  { num: '02', name: 'Literature review & environmental scan', status: 'Milestone 1',
+    detail: 'We brought the research and the care landscape together: what chemotherapy-induced early menopause can mean for long-term health, what survivors describe needing, and what existing programs and policies offer.' },
+  { num: '03', name: 'Systematic review', status: 'Milestone 2',
+    detail: 'We systematically reviewed evidence on chemotherapy-induced early menopause and related ovarian dysfunction after breast cancer. Our team combined measured health outcomes with survivors’ experiences to understand the challenges that care needs to address.' },
+  { num: '04', name: 'Next Steps', status: 'In progress',
+    detail: 'Now that we have identified the challenges, our next step is to develop recommendations for survivorship care. This phase has not started yet; this section will grow as we turn our findings into proposed changes.' }
 ];
 
 const SEMINARS = [
@@ -1396,7 +2129,12 @@ const SEMINARS = [
   { tag: 'Another', title: 'An applied ethical discussion about AI use',
     body: 'Not whether to use it, but where disclosure belongs and what honest use looks like in practice \u2014 which connected straight back to my integrity course.' },
   { tag: 'Another', title: 'An emergency physician in a workplace that never slows down',
-    body: 'A plain account of navigating pressure, handovers and decisions with incomplete information. The most memorable thing was how disjointed but contingent on communication they made it sound.' }
+    body: 'A plain account of navigating pressure, handovers and decisions with incomplete information. The most memorable thing was how disjointed but contingent on communication they made it sound.' },
+  {"tag": "Documentary & discussion", "title": "Fire in the Blood: Who gets access to treatment?", "body": "A documentary about the AIDS pandemic and unequal access to life-saving medication. Our discussion considered the gap between developing an effective treatment and making it available to the people who need it.", "image": "assets/img/seminars/fire-in-the-blood.webp", "imageAlt": "Fire in the Blood documentary image showing a protest calling for access to HIV/AIDS treatment", "discussion": [{"question": "What challenged my thinking?", "answer": "I had not realized how strongly the pursuit of pharmaceutical profit could shape unequal access to medication. The documentary made me consider how a treatment can exist while remaining out of reach for the people who need it."}, {"question": "What will I carry forward?", "answer": "When discussing a medical advance, I want to ask who can actually benefit from it. Scientific progress also needs to be considered alongside affordability, access, and the responsibility to address inequity."}]},
+  {"tag": "Professionalism & communication", "title": "Giving and receiving feedback", "body": "This seminar considered both content and presentation style, and how to make feedback useful from either side of the conversation.", "discussion": [{"question": "How would I give feedback on content?", "answer": "I would point to a specific example, explain what was clear or confusing, and ask about the presenter’s intention before suggesting a change. Considering their perspective helps make the exchange a conversation rather than a judgment."}, {"question": "How would I give feedback on presentation style?", "answer": "I would describe how a choice affected my understanding, such as a pace that made an explanation difficult to follow. I would offer a practical suggestion while recognizing that a different presentation style can still be effective."}, {"question": "How would I receive feedback on content?", "answer": "I would stay open, ask questions when I am unsure, and try to understand the other person’s point of view. Clarifying the concern helps me decide whether I need to strengthen the evidence, explain my reasoning, or correct something."}, {"question": "How would I receive feedback on style?", "answer": "I would listen for the audience experience behind the comment and choose a specific adjustment to practise. Feedback works best when openness is reciprocal: I need to be as willing to consider suggestions as I am to offer them."}]},
+  {"tag": "GLP-1 · Basic science", "title": "McLean et al.: What can a mouse model establish?", "body": "McLean and colleagues (2022) investigated the role of GLP-1 receptors in Tie2-positive cells in liraglutide’s cardioprotective effects in mice with experimental myocardial infarction. The paper also compared receptor expression in mouse and human heart datasets.", "source": "McLean et al. (2022), Molecular Metabolism 66, 101641 · DOI: 10.1016/j.molmet.2022.101641", "discussion": [{"question": "What did dissecting the methods make me question?", "answer": "I need to distinguish locating a receptor from showing that it contributes to a response. Comparing what happens when the receptor is inactivated gives the mechanism a stronger test, while the range of cells targeted by Tie2 still matters to interpretation."}, {"question": "What would I check before applying the finding to people?", "answer": "The species and experimental conditions matter. Differences in receptor expression, the use of male mice, and the distinction between RNA detection and protein expression limit how directly I can carry the proposed mechanism into a human setting."}]},
+  {"tag": "GLP-1 · Translational science", "title": "Krammer et al.: What changes when the tissue is human?", "body": "Krammer and colleagues (2025) studied semaglutide in isolated human ventricular cells and tissue, examining sodium and calcium handling and contractility. This offered a way to investigate direct cardiac effects outside a whole-patient setting.", "source": "Krammer et al. (2025), European Journal of Heart Failure 27, 1315–1325 · DOI: 10.1002/ejhf.3644", "discussion": [{"question": "What does human tissue add to the evidence?", "answer": "It brings the proposed mechanism closer to human biology and lets researchers test cellular responses more directly. I still need to examine where the tissue came from, which disease states it represents, and how the experimental conditions affect the result."}, {"question": "What does it leave unanswered?", "answer": "An effect in isolated tissue does not by itself establish how a person will feel or function during treatment. This distinction helps me value mechanistic evidence while keeping its conclusions separate from clinical benefit."}]},
+  {"tag": "GLP-1 · Clinical science", "title": "Kosiborod et al.: What counts as a meaningful benefit?", "body": "In the 2023 STEP-HFpEF trial, 529 participants with heart failure with preserved ejection fraction and obesity were randomized to semaglutide or placebo for 52 weeks. The study assessed symptoms and physical limitations, body weight, and exercise function.", "source": "Kosiborod et al. (2023), New England Journal of Medicine 389, 1069–1084 · DOI: 10.1056/NEJMoa2306963", "discussion": [{"question": "What would I examine beyond a statistically significant result?", "answer": "I would look at the size and uncertainty of the effect and whether the outcomes reflect changes that matter in daily life. Symptoms, physical limitations, and walking distance ask different questions from a laboratory measure or a change in body weight."}, {"question": "How did comparing the three papers shape my reading?", "answer": "I can connect a proposed mechanism, a response in human tissue, and outcomes in a defined patient population without treating them as interchangeable evidence. I also need to keep the drugs and study populations distinct: a liraglutide experiment in mice and a semaglutide trial in selected patients do not test the same claim."}]}
 ];
 
 const DECK = ["Title slide","Overview of the solution","Stakeholder map","RACI framework of engagement","The general public","Patients","Equity-deserving & Indigenous communities","Patient organizations & advocacy groups","Healthcare professionals","Pharmaceutical companies","CIHR / SPOR (research funder)","Provincial & territorial healthcare systems","HTA / CDA-AMC","Federal Drug Agency (FDA)","References","References (cont.)"];
@@ -1404,13 +2142,13 @@ const DECK = ["Title slide","Overview of the solution","Stakeholder map","RACI f
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    const valid = ['home', 'community', 'capstone', 'comms', 'integrity', 'policy', 'seminar', 'lab'];
+    const valid = ['home', 'community', 'capstone', 'comms', 'integrity', 'policy', 'ethics', 'research', 'dataScience', 'basicScience', 'seminar', 'lab'];
     const start = props && valid.indexOf(props.startPage) > -1 ? props.startPage : 'home';
     this.state = {
       page: start, menu: null, contact: false, filter: 'all',
       session: 0, step: 1, seminar: null,
       bio: false, comms: false, integrity: false, policy: false,
-      micro: false, pod: false, integrity2: false, policy2: false, deck: 0
+      micro: false, pod: false, integrity2: false, policy2: false, deck: 0, animalPage: 0, reflectionPage: 0, casePage: 0, communityPost: 0, probabilityTree: 0, basicScienceSlide: 0, flyResearchPage: 0, alsResearchPage: 0, msResearchPage: 0, animalExpanded: false, reflectionExpanded: false, caseExpanded: false
     };
   }
 
@@ -1450,10 +2188,14 @@ class Component extends DCLogic {
       isComms: p === 'comms',
       isIntegrity: p === 'integrity',
       isPolicy: p === 'policy',
+      isEthics: p === 'ethics',
+      isResearch: p === 'research',
+      isDataScience: p === 'dataScience',
+      isBasicScience: p === 'basicScience',
       isSeminar: p === 'seminar',
       isLab: p === 'lab',
-      inRotations: p === 'community' || p === 'capstone',
-      inAcademics: p === 'comms' || p === 'integrity' || p === 'policy' || p === 'seminar' || p === 'lab',
+      inRotations: p === 'community' || p === 'capstone' || p === 'basicScience',
+      inAcademics: ['comms', 'integrity', 'policy', 'ethics', 'research', 'dataScience'].indexOf(p) > -1,
 
       rotationsOpen: this.state.menu === 'rotations',
       academicsOpen: this.state.menu === 'academics',
@@ -1494,11 +2236,15 @@ class Component extends DCLogic {
         };
       }),
       stepName: step.name, stepDetail: step.detail, stepStatus: step.status,
+      isLiteratureStage: this.state.step === 1, isSystematicStage: this.state.step === 2,
 
       seminars: SEMINARS.map((t, i) => {
         const on = i === this.state.seminar;
         return {
           tag: t.tag, title: t.title, body: t.body, open: on,
+          discussion: t.discussion || [], image: t.image || '', imageAlt: t.imageAlt || '',
+          hasImage: !!t.image, source: t.source || '', hasSource: !!t.source,
+          column: on && t.discussion ? '1 / -1' : 'auto',
           sign: on ? '\u2212' : '+',
           bg: on ? '#e6f2ee' : '#ffffff',
           toggle: () => this.setState(s => ({ seminar: s.seminar === i ? null : i }))
@@ -1523,6 +2269,73 @@ class Component extends DCLogic {
       integrity2Open: this.state.integrity2,
       integrity2Label: this.state.integrity2 ? 'Show less' : 'What it taught me',
       toggleIntegrity2: this.toggle('integrity2'),
+      basicScienceSlideSrc: 'assets/img/basic-science/slide-' + String(this.state.basicScienceSlide + 1).padStart(2, '0') + '.webp',
+      basicScienceSlideAlt: 'Basic Science presentation, slide ' + (this.state.basicScienceSlide + 1) + ' of 41',
+      basicScienceCounter: 'Slide ' + (this.state.basicScienceSlide + 1) + ' of 41',
+      basicSciencePrev: () => this.setState(st => ({ basicScienceSlide: (st.basicScienceSlide + 40) % 41 })),
+      basicScienceNext: () => this.setState(st => ({ basicScienceSlide: (st.basicScienceSlide + 1) % 41 })),
+      basicScienceSlides: Array.from({ length: 41 }, (_, i) => ({
+        number: i + 1, label: 'Go to Basic Science slide ' + (i + 1),
+        src: 'assets/img/basic-science/slide-' + String(i + 1).padStart(2, '0') + '.webp',
+        border: this.state.basicScienceSlide === i ? '#2f5f57' : '#d7e5e2',
+        pick: () => this.setState({ basicScienceSlide: i })
+      })),
+      flyResearchCounter: 'Slide ' + (this.state.flyResearchPage + 1) + ' of 14',
+      flyResearchShift: 'translateX(-' + (this.state.flyResearchPage * 100) + '%)',
+      flyResearchPrev: () => this.setState(st => ({ flyResearchPage: (st.flyResearchPage + 13) % 14 })),
+      flyResearchNext: () => this.setState(st => ({ flyResearchPage: (st.flyResearchPage + 1) % 14 })),
+      alsResearchCounter: 'Page ' + (this.state.alsResearchPage + 1) + ' of 7',
+      alsResearchShift: 'translateX(-' + (this.state.alsResearchPage * 100) + '%)',
+      alsResearchPrev: () => this.setState(st => ({ alsResearchPage: (st.alsResearchPage + 6) % 7 })),
+      alsResearchNext: () => this.setState(st => ({ alsResearchPage: (st.alsResearchPage + 1) % 7 })),
+      msResearchCounter: 'Slide ' + (this.state.msResearchPage + 1) + ' of 21',
+      msResearchShift: 'translateX(-' + (this.state.msResearchPage * 100) + '%)',
+      msResearchPrev: () => this.setState(st => ({ msResearchPage: (st.msResearchPage + 20) % 21 })),
+      msResearchNext: () => this.setState(st => ({ msResearchPage: (st.msResearchPage + 1) % 21 })),
+      probabilityTreeSource: 'assets/work/data-science-evidence/probability-trees.html?tree=' + this.state.probabilityTree,
+      probabilityTreeDescription: [
+        '1% population prevalence · Asymptomatic · Prior probability: 1%',
+        '1% population prevalence · Symptomatic · Prior probability: 5%',
+        '10% population prevalence · Asymptomatic · Prior probability: 10%',
+        '10% population prevalence · Symptomatic · Prior probability: 50%'
+      ][this.state.probabilityTree],
+      probabilityTreeOptions: ['1% · Asymptomatic', '1% · Symptomatic', '10% · Asymptomatic', '10% · Symptomatic'].map((label, i) => ({
+        label, active: i === this.state.probabilityTree,
+        background: i === this.state.probabilityTree ? '#2f5f57' : '#ffffff',
+        color: i === this.state.probabilityTree ? '#ffffff' : '#2f5f57',
+        select: () => this.setState({ probabilityTree: i })
+      })),
+      communityPostShift: 'translateX(-' + (this.state.communityPost * 100) + '%)',
+      communityPostCounter: (this.state.communityPost + 1) + ' of 4',
+      communityPostPrev: () => this.setState(st => ({ communityPost: (st.communityPost + 3) % 4 })),
+      communityPostNext: () => this.setState(st => ({ communityPost: (st.communityPost + 1) % 4 })),
+      animalLayout: this.state.animalExpanded ? 'vjs-ethics-artifact vjs-ethics-animal is-expanded' : 'vjs-ethics-artifact vjs-ethics-animal',
+      animalWidth: this.state.animalExpanded ? '760px' : '260px',
+      animalExpanded: this.state.animalExpanded,
+      animalExpandLabel: this.state.animalExpanded ? 'Reduce pages' : 'Expand pages',
+      toggleanimalExpanded: this.toggle('animalExpanded'),
+      reflectionLayout: this.state.reflectionExpanded ? 'vjs-ethics-artifact vjs-ethics-human is-expanded' : 'vjs-ethics-artifact vjs-ethics-human',
+      reflectionWidth: this.state.reflectionExpanded ? '760px' : '260px',
+      reflectionExpanded: this.state.reflectionExpanded,
+      reflectionExpandLabel: this.state.reflectionExpanded ? 'Reduce pages' : 'Expand pages',
+      togglereflectionExpanded: this.toggle('reflectionExpanded'),
+      caseLayout: this.state.caseExpanded ? 'vjs-ethics-artifact vjs-ethics-case is-expanded' : 'vjs-ethics-artifact vjs-ethics-case',
+      caseWidth: this.state.caseExpanded ? '760px' : '260px',
+      caseExpanded: this.state.caseExpanded,
+      caseExpandLabel: this.state.caseExpanded ? 'Reduce pages' : 'Expand pages',
+      togglecaseExpanded: this.toggle('caseExpanded'),
+      caseCounter: 'Page ' + (this.state.casePage + 1) + ' of 2',
+      caseShift: 'translateX(-' + (this.state.casePage * 100) + '%)',
+      casePrev: () => this.setState(st => ({ casePage: (st.casePage + 1) % 2 })),
+      caseNext: () => this.setState(st => ({ casePage: (st.casePage + 1) % 2 })),
+      reflectionCounter: 'Page ' + (this.state.reflectionPage + 1) + ' of 5',
+      reflectionShift: 'translateX(-' + (this.state.reflectionPage * 100) + '%)',
+      reflectionPrev: () => this.setState(st => ({ reflectionPage: (st.reflectionPage + 4) % 5 })),
+      reflectionNext: () => this.setState(st => ({ reflectionPage: (st.reflectionPage + 1) % 5 })),
+      animalCounter: 'Page ' + (this.state.animalPage + 1) + ' of 3',
+      animalShift: 'translateX(-' + (this.state.animalPage * 100) + '%)',
+      animalPrev: () => this.setState(st => ({ animalPage: (st.animalPage + 2) % 3 })),
+      animalNext: () => this.setState(st => ({ animalPage: (st.animalPage + 1) % 3 })),
       deckCounter: 'Slide ' + (this.state.deck + 1) + ' of ' + DECK.length,
       deckTitle: DECK[this.state.deck],
       deckShift: 'translateX(-' + (this.state.deck * 100) + '%)',
@@ -1542,6 +2355,10 @@ class Component extends DCLogic {
       goComms: this.go('comms'),
       goIntegrity: this.go('integrity'),
       goPolicy: this.go('policy'),
+      goEthics: this.go('ethics'),
+      goResearch: this.go('research'),
+      goDataScience: this.go('dataScience'),
+      goBasicScience: this.go('basicScience'),
       goSeminar: this.go('seminar'),
       goLab: this.go('lab'),
       openRotations: () => this.setState({ menu: 'rotations' }),
