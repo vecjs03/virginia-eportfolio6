@@ -2123,6 +2123,9 @@ const STEPS = [
     detail: 'Now that we have identified the challenges, our next step is to develop recommendations for survivorship care. This phase has not started yet; this section will grow as we turn our findings into proposed changes.' }
 ];
 
+// Source slide numbers; displayed thumbnails and counters are numbered sequentially.
+const BASIC_SCIENCE_SLIDES = Array.from({ length: 41 }, (_, i) => i + 1).filter(number => ![5, 6, 7, 10, 22, 31, 33].includes(number));
+
 const SEMINARS = [
   { tag: 'One Friday', title: 'The mechanics of student life at Western, at a small scale',
     body: 'A close look at how the systems students move through are actually built and staffed — useful context for anyone who wants to get involved and induce change.' },
@@ -2269,14 +2272,14 @@ class Component extends DCLogic {
       integrity2Open: this.state.integrity2,
       integrity2Label: this.state.integrity2 ? 'Show less' : 'What it taught me',
       toggleIntegrity2: this.toggle('integrity2'),
-      basicScienceSlideSrc: 'assets/img/basic-science/slide-' + String(this.state.basicScienceSlide + 1).padStart(2, '0') + '.webp',
-      basicScienceSlideAlt: 'Basic Science presentation, slide ' + (this.state.basicScienceSlide + 1) + ' of 41',
-      basicScienceCounter: 'Slide ' + (this.state.basicScienceSlide + 1) + ' of 41',
-      basicSciencePrev: () => this.setState(st => ({ basicScienceSlide: (st.basicScienceSlide + 40) % 41 })),
-      basicScienceNext: () => this.setState(st => ({ basicScienceSlide: (st.basicScienceSlide + 1) % 41 })),
-      basicScienceSlides: Array.from({ length: 41 }, (_, i) => ({
+      basicScienceSlideSrc: 'assets/img/basic-science/slide-' + String(BASIC_SCIENCE_SLIDES[this.state.basicScienceSlide]).padStart(2, '0') + '.webp',
+      basicScienceSlideAlt: 'Basic Science presentation, slide ' + (this.state.basicScienceSlide + 1) + ' of ' + BASIC_SCIENCE_SLIDES.length,
+      basicScienceCounter: 'Slide ' + (this.state.basicScienceSlide + 1) + ' of ' + BASIC_SCIENCE_SLIDES.length,
+      basicSciencePrev: () => this.setState(st => ({ basicScienceSlide: (st.basicScienceSlide + BASIC_SCIENCE_SLIDES.length - 1) % BASIC_SCIENCE_SLIDES.length })),
+      basicScienceNext: () => this.setState(st => ({ basicScienceSlide: (st.basicScienceSlide + 1) % BASIC_SCIENCE_SLIDES.length })),
+      basicScienceSlides: BASIC_SCIENCE_SLIDES.map((number, i) => ({
         number: i + 1, label: 'Go to Basic Science slide ' + (i + 1),
-        src: 'assets/img/basic-science/slide-' + String(i + 1).padStart(2, '0') + '.webp',
+        src: 'assets/img/basic-science/slide-' + String(number).padStart(2, '0') + '.webp',
         border: this.state.basicScienceSlide === i ? '#2f5f57' : '#d7e5e2',
         pick: () => this.setState({ basicScienceSlide: i })
       })),
