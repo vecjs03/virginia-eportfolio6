@@ -191,6 +191,7 @@
     .vjs-research-als > div, .vjs-research-als > figure { grid-column:1; grid-row:auto; }
     .vjs-research-als > figure { order:2; }
   }
+  @media (max-width:700px) { .vjs-community-hero { grid-template-columns:minmax(0,1fr) !important; gap:32px !important; } }
   @media (max-width:800px) { .vjs-community-overview, .vjs-community-pair { grid-template-columns:minmax(0,1fr) !important; gap:24px !important; } }
 </style>
 <script src="assets/js/image-slot.js"></script>
@@ -617,10 +618,13 @@
   <sc-if value="{{ isCommunity }}">
   <main data-screen-label="Community Rotation" style="animation:vjs-page 0.45s ease-out both">
     <section style="background:#e6f2ee">
-      <div style="max-width:1300px;margin:0 auto;padding:72px 40px 68px;display:flex;flex-direction:column;gap:24px">
+      <div class="vjs-community-hero" style="max-width:1300px;margin:0 auto;padding:72px 40px 68px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);align-items:center;gap:48px">
+        <div style="display:flex;flex-direction:column;gap:24px;min-width:0">
         <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#3f87a6">07 · Community rotation · September–December 2026</span>
         <h1 style="margin:0;font-family:'Instrument Serif',serif;font-size:78px;font-weight:400;line-height:0.98;letter-spacing:-0.03em;color:#1b302c;max-width:20ch;text-wrap:balance">The Kidney Foundation of Canada</h1>
         <p style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;line-height:1.4;color:#2f5f57;max-width:34ch">Supporting kidney health through fundraising, education, and community outreach.</p>
+        </div>
+        <img src="assets/img/community-rotation/kidney-foundation-logo.png" alt="Kidney Foundation logo" style="display:block;width:100%;max-width:320px;height:auto;justify-self:center;align-self:center">
       </div>
     </section>
 
